@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Woodex — Element Picker Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, sans-serif; background: #111; color: #fff; }
+    header { padding: 20px 40px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 20px; font-weight: 500; letter-spacing: 0.1em; }
+    nav a { color: #888; text-decoration: none; margin-left: 30px; font-size: 14px; }
+    .hero { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; padding: 80px 40px; background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%); }
+    .hero h1 { font-size: 56px; font-weight: 300; line-height: 1.1; margin-bottom: 24px; max-width: 600px; }
+    .hero p { font-size: 18px; color: #888; max-width: 500px; line-height: 1.6; }
+    .btn { display: inline-block; padding: 14px 28px; background: #fff; color: #111; text-decoration: none; border-radius: 999px; font-weight: 500; margin-top: 32px; }
+    .section { padding: 80px 40px; border-bottom: 1px solid #222; }
+    .section h2 { font-size: 36px; font-weight: 300; margin-bottom: 16px; }
+    .section p { color: #888; max-width: 600px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+    .card { background: #1a1a1a; padding: 32px; border-radius: 8px; border: 1px solid #333; }
+    .card h3 { font-size: 20px; margin-bottom: 12px; }
+    .card p { font-size: 14px; color: #666; }
+    footer { padding: 60px 40px; background: #0a0a0a; text-align: center; color: #666; }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="logo">WOODEx</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  
+  <div class="hero" id="hero">
+    <h1>See the space before it exists.</h1>
+    <p>We draw your interior as an approved 3D plan, you sign it off, then we build exactly that.</p>
+    <a href="#contact" class="btn">Book a consultation</a>
+  </div>
+  
+  <div class="section" id="about">
+    <h2>About Our Studio</h2>
+    <p>Woodex is a design-build interior studio. We show you the finished space in 3D first, then build exactly that.</p>
+  </div>
+  
+  <div class="section" id="services">
+    <h2>Our Services</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Interior Design</h3>
+        <p>Space planning, mood, and material direction.</p>
+      </div>
+      <div class="card">
+        <h3>Fit-Out</h3>
+        <p>Turnkey execution of commercial and residential spaces.</p>
+      </div>
+      <div class="card">
+        <h3>Joinery</h3>
+        <p>Custom cabinetry and furniture made in-house.</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="section" id="portfolio">
+    <h2>Selected Work</h2>
+    <p>Projects drawn and built across Pakistan.</p>
+  </div>
+  
+  <footer id="footer">
+    <p>© 2026 Woodex Interior. All rights reserved.</p>
+  </footer>
+
+  <script src="element-picker.js"></script>
+</body>
+</html>

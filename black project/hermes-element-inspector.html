@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Woodex — Element Inspector for Hermes</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Switzer', sans-serif; }
+    
+    /* Hermes Element Inspector Styles */
+    #hermes-inspector {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 380px;
+      background: #1a1a1a;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      z-index: 999999;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      max-height: 90vh;
+    }
+    
+    #hermes-inspector-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #222;
+      flex-shrink: 0;
+    }
+    
+    #hermes-inspector-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    
+    #hermes-inspector-status {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.1);
+      color: #888;
+    }
+    
+    #hermes-inspector-status.active {
+      background: rgba(34,197,94,0.2);
+      color: #22c55e;
+    }
+    
+    #hermes-inspector-body {
+      padding: 12px 16px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    
+    #hermes-inspector-controls {
+      padding: 12px 16px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      flex-shrink: 0;
+    }
+    
+    #hermes-inspector-footer {
+      padding: 10px 16px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 11px;
+      color: #666;
+      background: #111;
+      flex-shrink: 0;
+    }
+    
+    .inspector-btn {
+      width: 100%;
+      padding: 10px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    
+    .inspector-btn:hover {
+      background: #1d4ed8;
+    }
+    
+    .inspector-btn.active {
+      background: #16a34a;
+    }
+    
+    .inspector-btn.active:hover {
+      background: #15803d;
+    }
+    
+    .inspector-btn.send {
+      background: #16a34a;
+      margin-top: 8px;
+    }
+    
+    .inspector-btn.send:hover {
+      background: #15803d;
+    }
+    
+    .inspector-input {
+      width: 100%;
+      padding: 8px 12px;
+      background: #222;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      margin-top: 8px;
+    }
+    
+    .inspector-input:focus {
+      border-color: rgba(255,255,255,0.4);
+    }
+    
+    .inspector-element-info {
+      background: rgba(255,255,255,0.05);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    
+    .inspector-element-tag {
+      font-family: monospace;
+      font-size: 11px;
+      color: #60a5fa;
+      margin-bottom: 4px;
+    }
+    
+    .inspector-element-selector {
+      font-family: monospace;
+      font-size: 10px;
+      color: #888;
+      word-break: break-all;
+    }
+    
+    .inspector-element-text {
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 8px;
+      line-height: 1.4;
+      max-height: 60px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .chalk-highlight {
+      outline: 2px solid #3b82f6 !important;
+      outline-offset: 2px !important;
+      cursor: pointer !important;
+      transition: outline 0.15s;
+    }
+    
+    .chalk-selected {
+      outline: 2px solid #22c55e !important;
+      outline-offset: 2px !important;
+    }
+    
+    /* Floating toggle button */
+    #inspector-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      background: #111;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 999998;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      transition: all 0.2s ease;
+    }
+    
+    #inspector-toggle:hover {
+      background: #222;
+      transform: scale(1.05);
+    }
+    
+    #inspector-toggle.hidden {
+      display: none;
+    }
+    
+    /* Toast */
+    #inspector-toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #222;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 13px;
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 1000000;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    #inspector-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Inspector Panel -->
+  <div id="hermes-inspector" style="display:none;">
+    <div id="hermes-inspector-header">
+      <div id="hermes-inspector-title">HERMES INSPECTOR</div>
+      <div id="hermes-inspector-status">OFF</div>
+      <button id="inspector-close" style="background:none;border:none;color:#888;cursor:pointer;font-size:20px;padding:0 4px;line-height:1;">×</button>
+    </div>
+    
+    <div id="hermes-inspector-body">
+      <div id="selected-element-info" style="display:none;">
+        <div class="inspector-element-info">
+          <div class="inspector-element-tag" id="element-tag">Click an element</div>
+          <div class="inspector-element-selector" id="element-selector"></div>
+          <div class="inspector-element-text" id="element-text"></div>
+        </div>
+      </div>
+      
+      <div id="change-request-section" style="display:none;">
+        <div style="font-size:11px;color:#666;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;">What to change?</div>
+        <input type="text" class="inspector-input" id="change-input" placeholder="e.g., Make text larger, Change color to white...">
+        <button class="inspector-btn send" id="send-to-chat">💬 Send to Hermes Chat</button>
+      </div>
+    </div>
+    
+    <div id="hermes-inspector-controls">
+      <button class="inspector-btn" id="toggle-pick-mode">🖱️ Start Picking (Press P)</button>
+    </div>
+    
+    <div id="hermes-inspector-footer">
+      <strong style="color:#888;">How to use:</strong><br>
+      1. Click "Start Picking" or press <kbd style="background:#333;padding:2px 6px;border-radius:3px;">P</kbd><br>
+      2. Click elements on the page to select them<br>
+      3. Describe the change and click "Send to Chat"<br>
+      4. Message appears in Hermes chat input
+    </div>
+  </div>
+  
+  <!-- Toggle Button -->
+  <button id="inspector-toggle" title="Open Element Inspector (I)">🔍</button>
+  
+  <!-- Toast -->
+  <div id="inspector-toast"></div>
+
+  <script>
+    (function() {
+      'use strict';
+      
+      let pickMode = false;
+      let selectedElement = null;
+      
+      const panel = document.getElementById('hermes-inspector');
+      const toggleBtn = document.getElementById('inspector-toggle');
+      const statusEl = document.getElementById('hermes-inspector-status');
+      const tagEl = document.getElementById('element-tag');
+      const selectorEl = document.getElementById('element-selector');
+      const textEl = document.getElementById('element-text');
+      const infoSection = document.getElementById('selected-element-info');
+      const changeSection = document.getElementById('change-request-section');
+      const changeInput = document.getElementById('change-input');
+      const toast = document.getElementById('inspector-toast');
+      
+      // Generate CSS selector
+      function getSelector(el) {
+        if (el.id) return `#${el.id}`;
+        
+        const parts = [];
+        let current = el;
+        while (current && current.nodeType === 1 && parts.length < 5) {
+          let selector = current.tagName.toLowerCase();
+          if (current.id) {
+            selector += `#${current.id}`;
+            parts.unshift(selector);
+            break;
+          }
+          if (current.className && typeof current.className === 'string') {
+            const classes = current.className.trim().split(' ').filter(c => c).slice(0, 2);
+            if (classes.length > 0) {
+              selector += classes.map(c => `.${c}`).join('');
+            }
+          }
+          parts.unshift(selector);
+          current = current.parentElement;
+        }
+        return parts.join(' > ');
+      }
+      
+      // Show toast
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+      }
+      
+      // Select element
+      function selectElement(el) {
+        selectedElement = el;
+        
+        // Remove previous selections
+        document.querySelectorAll('.chalk-selected').forEach(e => {
+          e.classList.remove('chalk-selected');
+        });
+        
+        // Add selection
+        el.classList.add('chalk-selected');
+        
+        // Update info
+        const selector = getSelector(el);
+        const tagName = el.tagName.toLowerCase();
+        const text = el.textContent ? el.textContent.trim().substring(0, 150) : '';
+        
+        tagEl.textContent = `<${tagName}>`;
+        selectorEl.textContent = selector;
+        textEl.textContent = text || '(no text content)';
+        
+        infoSection.style.display = 'block';
+        changeSection.style.display = 'block';
+        changeInput.value = '';
+        changeInput.focus();
+        
+        showToast(`Selected: ${tagName}`);
+      }
+      
+      // Send to Hermes chat
+      function sendToChat() {
+        if (!selectedElement) return;
+        
+        const selector = getSelector(selectedElement);
+        const tagName = selectedElement.tagName.toLowerCase();
+        const text = selectedElement.textContent ? selectedElement.textContent.trim().substring(0, 100) : '';
+        const change = changeInput.value.trim();
+        
+        let message = `I selected: ${tagName} [${selector}]\n\nContent: "${text}"`;
+        if (change) {
+          message += `\n\nChange: ${change}`;
+        } else {
+          message += '\n\nWhat should I change about this element?';
+        }
+        
+        // Copy to clipboard
+        navigator.clipboard.writeText(message).then(() => {
+          showToast('✅ Copied! Paste in Hermes chat with Ctrl+V');
+          
+          // Try to inject into Hermes if in desktop app
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ 
+              type: 'HERMES_ELEMENT_SELECTED', 
+              data: message 
+            }, '*');
+          }
+        });
+        
+        // Exit pick mode
+        if (pickMode) {
+          togglePickMode();
+        }
+      }
+      
+      // Toggle pick mode
+      function togglePickMode() {
+        pickMode = !pickMode;
+        
+        if (pickMode) {
+          document.body.style.cursor = 'crosshair';
+          statusEl.textContent = 'ON';
+          statusEl.classList.add('active');
+          document.getElementById('toggle-pick-mode').textContent = '🛑 Stop Picking (Press P)';
+          document.getElementById('toggle-pick-mode').classList.add('active');
+          showToast('Picking mode ON — click elements');
+        } else {
+          document.body.style.cursor = '';
+          statusEl.textContent = 'OFF';
+          statusEl.classList.remove('active');
+          document.getElementById('toggle-pick-mode').textContent = '🖱️ Start Picking (Press P)';
+          document.getElementById('toggle-pick-mode').classList.remove('active');
+          document.querySelectorAll('.chalk-highlight').forEach(el => el.classList.remove('chalk-highlight'));
+          showToast('Picking mode OFF');
+        }
+      }
+      
+      // Event listeners
+      document.getElementById('toggle-pick-mode').addEventListener('click', togglePickMode);
+      
+      document.getElementById('inspector-close').addEventListener('click', () => {
+        panel.style.display = 'none';
+        toggleBtn.classList.remove('hidden');
+        if (pickMode) togglePickMode();
+      });
+      
+      toggleBtn.addEventListener('click', () => {
+        panel.style.display = 'flex';
+        toggleBtn.classList.add('hidden');
+      });
+      
+      document.getElementById('send-to-chat').addEventListener('click', sendToChat);
+      
+      changeInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendToChat();
+      });
+      
+      // Hover to highlight
+      document.addEventListener('mouseover', (e) => {
+        if (!pickMode) return;
+        
+        document.querySelectorAll('.chalk-highlight').forEach(el => {
+          el.classList.remove('chalk-highlight');
+        });
+        
+        const target = e.target;
+        if (target !== document.body && target !== document.documentElement) {
+          target.classList.add('chalk-highlight');
+        }
+      });
+      
+      // Click to select
+      document.addEventListener('click', (e) => {
+        if (!pickMode) return;
+        
+        e.stopPropagation();
+        const target = e.target;
+        
+        if (target !== document.body && target !== document.documentElement && 
+            !target.classList.contains('chalk-selected')) {
+          selectElement(target);
+        }
+      });
+      
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        // P to toggle pick mode
+        if (e.key === 'p' || e.key === 'P') {
+          if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+          togglePickMode();
+        }
+        
+        // I to toggle panel
+        if (e.key === 'i' || e.key === 'I') {
+          if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+          const isVisible = panel.style.display !== 'none';
+          panel.style.display = isVisible ? 'none' : 'flex';
+          toggleBtn.classList.toggle('hidden', !isVisible);
+        }
+        
+        // Escape to exit pick mode
+        if (e.key === 'Escape') {
+          if (pickMode) togglePickMode();
+          panel.style.display = 'none';
+          toggleBtn.classList.remove('hidden');
+        }
+      });
+      
+      // Listen for messages from Hermes desktop app
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'HERMES_ELEMENT_SELECTED') {
+          // Element was selected in Hermes, show panel
+          panel.style.display = 'flex';
+          toggleBtn.classList.add('hidden');
+        }
+      });
+      
+      console.log('%c🔍 Hermes Element Inspector Loaded', 'color: #fff; background: #2563eb; padding: 8px 12px; border-radius: 4px;');
+      console.log('Press P to start picking, I to toggle panel');
+    })();
+  </script>
+</body>
+</html>

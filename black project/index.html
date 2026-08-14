@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Woodex Interior — See the space before it exists</title>
+<meta name="description" content="Woodex Interior designs, draws, and builds residential and commercial interiors in Pakistan. See your finished space in an approved 3D plan, then get exactly that — one accountable team, no surprises on handover day." />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   WOODEX — point of view: "Drawn, then built."
+   Aesthetic: cool monochrome (black / white / gray / light gray)
+   A drawing studio. The room is drawn in blueprint lines, then
+   built into a shaded, finished space. The work is the proof.
+   ============================================================ */
+
+:root{
+  --black:#111111;
+  --white:#ffffff;
+  --gray:#888888;
+  --surface:#E6E6E6;
+  --line:rgba(17,17,17,.14);
+  --line-inv:rgba(255,255,255,.16);
+  --wash:rgba(17,17,17,.55);
+
+  --maxw:1320px;
+  --pad-x:clamp(20px,5vw,72px);
+  --sec-y:clamp(72px,11vh,150px);
+
+  --fs-eyebrow:12px;
+  --fs-body:18px;
+  --fs-h2:clamp(34px,5vw,60px);
+  --fs-hero:clamp(44px,8.2vw,112px);
+  --fs-word:clamp(96px,24vw,360px);
+
+  --sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --t-fast:220ms;
+  --t-med:520ms;
+  --t-slow:820ms;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--white);
+  color:var(--black);
+  font-size:var(--fs-body);
+  line-height:1.6;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+/* mono utility — the "drawing sheet" voice: labels, dims, annotations */
+.mono{font-family:var(--mono);font-weight:400}
+.sheet{
+  font-family:var(--mono);
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gray);font-weight:500;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:var(--fs-eyebrow);
+  letter-spacing:.16em;text-transform:uppercase;font-weight:500;
+  color:var(--gray);
+}
+.section{
+  padding:var(--sec-y) var(--pad-x);
+  max-width:var(--maxw);margin-inline:auto;position:relative;
+}
+.section--wide{max-width:none}
+.section--dark{background:var(--black);color:var(--white)}
+.section--surface{background:var(--surface)}
+
+:focus-visible{outline:2px solid var(--black);outline-offset:3px}
+.section--dark :focus-visible{outline-color:var(--white)}
+
+/* themed browser surfaces — built, not assembled */
+::selection{background:var(--black);color:var(--white)}
+.section--dark ::selection{background:var(--white);color:var(--black)}
+html{scrollbar-color:var(--black) var(--surface);scrollbar-width:thin}
+h1,h2,h3{text-wrap:balance}
+.approach__head,.svc__head,.wipe__title,.proc__head,.jr__title,.foot__cta,.pf__title,.contact-hero h1{text-wrap:balance}
+a:not(.pill):not(.brand){text-underline-offset:3px}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:18px var(--pad-x);
+  transition:background var(--t-med) var(--ease),color var(--t-med) var(--ease),border-color var(--t-med) var(--ease);
+  border-bottom:1px solid transparent;color:var(--white);
+}
+.header.is-solid{background:var(--black);border-bottom-color:var(--line-inv)}
+.brand{font-weight:500;letter-spacing:.22em;font-size:15px;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{font-size:14px;letter-spacing:.02em;opacity:.85;transition:opacity var(--t-fast)}
+.nav a:hover{opacity:1}
+.nav .has-mega{position:relative}
+.mega{
+  position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%) translateY(8px);
+  background:var(--white);color:var(--black);width:min(720px,86vw);padding:26px;
+  border:1px solid var(--line);opacity:0;visibility:hidden;
+  transition:opacity var(--t-fast),transform var(--t-fast);
+  box-shadow:0 30px 60px -30px var(--shadow);
+}
+.has-mega:hover .mega,.has-mega:focus-within .mega{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.mega__intro{margin-bottom:18px}
+.mega__lede{margin-top:6px;font-size:14px;color:var(--gray);max-width:46ch;line-height:1.5}
+.mega__list{list-style:none}
+.mega__row{
+  display:grid;grid-template-columns:30px 1fr;gap:0 12px;align-items:baseline;
+  padding:11px 0;border-top:1px solid var(--line);
+  transition:transform var(--t-fast) var(--ease);
+}
+.mega__row:hover{transform:translateX(8px)}
+.mega__n{font-family:var(--mono);font-size:11px;color:var(--gray)}
+.mega__t{grid-column:2;font-size:16px;font-weight:400;letter-spacing:-.01em}
+.mega__d{grid-column:2;font-size:13px;color:var(--gray);line-height:1.5;max-width:52ch;opacity:0;transform:translateY(-4px);transition:opacity var(--t-med) var(--ease),transform var(--t-fast) var(--ease)}
+.mega__row:hover .mega__d{opacity:1;transform:none}
+.mega__cta{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;
+  transition:gap var(--t-fast);
+}
+.mega__cta:hover{gap:14px}
+
+.cta-row{display:flex;align-items:center;gap:14px}
+.pill{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--white);color:var(--black);padding:12px 20px;border-radius:999px;
+  font-size:14px;font-weight:500;letter-spacing:.01em;
+  transition:transform var(--t-fast) var(--ease),background var(--t-fast);
+}
+.pill:hover{transform:translateY(-1px)}
+.pill .arrow{width:22px;height:22px;border-radius:50%;border:1px solid var(--black);display:grid;place-items:center;font-size:11px;transition:transform var(--t-fast) var(--ease)}
+.pill:hover .arrow{transform:translate(2px,-1px)}
+.pill--ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.wsp{font-size:13px;letter-spacing:.02em;opacity:.9;display:inline-flex;gap:7px;align-items:center}
+.menu-btn{display:none}
+.mobile-nav{position:fixed;inset:0;z-index:49;background:var(--black);color:var(--white);
+  display:flex;flex-direction:column;justify-content:center;gap:6px;padding:var(--pad-x);
+  transform:translateY(-100%);visibility:hidden;transition:transform var(--t-med) var(--ease),visibility var(--t-med)}
+.mobile-nav.open{transform:none;visibility:visible}
+.mobile-nav a{font-size:clamp(26px,7vw,40px);font-weight:300;letter-spacing:-.02em;padding:10px 0;border-bottom:1px solid var(--line-inv)}
+.mobile-nav a:last-child{border-bottom:0}
+.mobile-nav .mn-cta{margin-top:24px;display:inline-flex;align-self:flex-start;background:var(--white);color:var(--black);padding:14px 22px;border-radius:999px;font-size:15px;font-weight:500}
+.mobile-nav .mn-close{position:absolute;top:18px;right:var(--pad-x);font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+
+/* ============================================================
+   HERO — the room is drawn, then built
+   ============================================================ */
+.hero{position:relative;min-height:100svh;background:var(--black);color:var(--white);overflow:hidden;isolation:isolate}
+.hero__bg{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#161616 0%,#0f0f0f 62%,#0b0b0b 100%)}
+.hero__inner{
+  position:relative;z-index:3;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:120px var(--pad-x) 0;max-width:var(--maxw);margin-inline:auto;
+}
+.hero__eyebrow{margin-bottom:22px}
+.hero__head{
+  font-size:var(--fs-hero);font-weight:300;line-height:.98;letter-spacing:-.03em;max-width:15ch;
+}
+.hero__head .ln{display:block;overflow:hidden}
+.hero__head .ln > span{display:block}
+.hero__head .ln > span{transform:translateY(104%);opacity:0}
+.hero.in .hero__head .ln > span{transform:translateY(0);opacity:1;transition:transform 900ms var(--ease),opacity 900ms var(--ease)}
+.hero.in .hero__head .ln:nth-child(2) > span{transition-delay:120ms}
+.hero__copy{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:38px;opacity:0;transform:translateY(14px)}
+.hero.in .hero__copy{opacity:1;transform:none;transition:opacity 700ms var(--ease) 320ms,transform 700ms var(--ease) 320ms}
+.hero__support{max-width:44ch;font-size:17px;color:rgba(255,255,255,.78);line-height:1.55}
+.hero__support b{color:#fff;font-weight:500}
+
+.hero__draw{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero__draw svg{position:absolute;inset:0;width:100%;height:100%}
+.draw-line{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.4;stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.hero.in .draw-line{stroke-dashoffset:0;transition:stroke-dashoffset 1700ms var(--ease)}
+.hero__draw .layer-real{opacity:0}
+.hero.in .layer-real{opacity:1;transition:opacity 1100ms var(--ease) 900ms}
+.hero__draw .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;fill:rgba(255,255,255,.55)}
+.hero__draw .dim{stroke:rgba(255,255,255,.4);stroke-width:1}
+.hero__draw .dimtxt{font-family:var(--mono);font-size:11px;fill:rgba(255,255,255,.6)}
+
+.hero__word{
+  position:absolute;left:var(--pad-x);right:var(--pad-x);bottom:-.14em;z-index:2;
+  font-family:var(--sans);font-weight:500;font-size:var(--fs-word);line-height:.8;letter-spacing:-.04em;
+  color:transparent;-webkit-text-stroke:1.4px rgba(255,255,255,.20);
+  pointer-events:none;user-select:none;white-space:nowrap;overflow:hidden;
+}
+
+/* ============================================================
+   SECTION HEADERS — drawing-sheet labels
+   ============================================================ */
+.shead{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+.shead .sheet{position:relative;top:-2px}
+.shead .rule{flex:1;height:1px;background:var(--line);align-self:center}
+.section--dark .shead .rule{background:var(--line-inv)}
+
+/* ============================================================
+   APPROACH
+   ============================================================ */
+.approach__head{max-width:18ch;font-size:var(--fs-h2);font-weight:300;letter-spacing:-.02em;line-height:1.02;margin-bottom:18px}
+.approach__lead{font-size:clamp(19px,2.4vw,26px);font-weight:300;max-width:36ch;color:var(--black);margin-bottom:54px}
+.approach__lead b{font-weight:500}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8px}
+.proof__cell{background:var(--white);padding:36px 30px}
+.proof__num{font-family:var(--mono);font-size:12px;color:var(--gray);letter-spacing:.06em;margin-bottom:16px}
+.proof__title{font-size:23px;font-weight:400;letter-spacing:-.01em;margin-bottom:10px}
+.proof__txt{font-size:16px;color:#444;line-height:1.55}
+.fear{margin:30px 0 0;font-size:16px;color:var(--gray);max-width:60ch}
+
+/* ============================================================
+   SERVICES SWITCHER
+   ============================================================ */
+.svc__head{max-width:20ch;font-size:var(--fs-h2);font-weight:300;letter-spacing:-.02em;line-height:1.02;margin-bottom:40px}
+.svc__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.svc__list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.svc__item{
+  display:flex;align-items:baseline;gap:18px;padding:22px 4px;border-bottom:1px solid var(--line);
+  text-align:left;width:100%;transition:transform var(--t-fast) var(--ease),color var(--t-fast);
+}
+.svc__item:hover,.svc__item[aria-selected="true"]{transform:translateX(14px)}
+.svc__item .n{font-family:var(--mono);font-size:12px;color:var(--gray);min-width:30px}
+.svc__item .t{font-size:clamp(20px,2.6vw,30px);font-weight:400;letter-spacing:-.01em;flex:1}
+.svc__item .a{font-size:18px;opacity:0;transform:translateX(-6px);transition:opacity var(--t-fast),transform var(--t-fast)}
+.svc__item[aria-selected="true"] .a{opacity:1;transform:none}
+.svc__item[aria-selected="true"] .t{font-weight:500}
+.svc__panel{border:1px solid var(--line);padding:0;min-height:440px;position:relative;overflow:hidden;background:var(--black);color:var(--white)}
+.svc__pane{position:absolute;inset:0;padding:38px;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;visibility:hidden;transition:opacity var(--t-med) var(--ease);background:linear-gradient(180deg,rgba(17,17,17,.2),rgba(17,17,17,.92)),var(--pbg,#222);background-size:cover;background-position:center}
+.svc__pane[aria-hidden="false"]{opacity:1;visibility:visible}
+.svc__pane h3{font-size:26px;font-weight:300;letter-spacing:-.01em;margin-bottom:12px}
+.svc__pane p{font-size:16px;color:rgba(255,255,255,.82);max-width:38ch;line-height:1.55}
+.svc__pane .route{margin-top:20px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+/* ============================================================
+   SIGNATURE: 3D -> REALITY WIPE (blueprint -> built)
+   ============================================================ */
+.wipe__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:34px}
+.wipe__title{font-size:var(--fs-h2);font-weight:300;letter-spacing:-.02em;line-height:1.02;max-width:16ch}
+.wipe__hint{font-size:14px;color:var(--gray);max-width:30ch}
+.compare{
+  position:relative;width:100%;aspect-ratio:16/9;background:var(--black);overflow:hidden;
+  border:1px solid var(--line);touch-action:none;user-select:none;
+}
+.compare__layer{position:absolute;inset:0}
+.compare__tag{position:absolute;top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75);padding:6px 10px;background:rgba(0,0,0,.4);z-index:4}
+.compare__tag--render{left:16px}
+.compare__tag--real{right:16px}
+.compare__reality{clip-path:inset(0 0 0 var(--split,50%));z-index:2}
+.compare__handle{position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;background:var(--white);z-index:5;transform:translateX(-1px)}
+.compare__knob{
+  position:absolute;top:50%;left:var(--split,50%);transform:translate(-50%,-50%);
+  width:46px;height:46px;border-radius:50%;background:var(--white);color:var(--black);
+  display:grid;place-items:center;z-index:6;font-size:14px;box-shadow:0 8px 24px var(--shadow);cursor:ew-resize;
+}
+.compare__knob:focus-visible{outline:2px solid var(--black);outline-offset:3px}
+.compare figcaption{position:absolute;left:16px;bottom:16px;z-index:4;color:#fff;font-size:14px;max-width:60%;font-family:var(--mono);letter-spacing:.02em}
+.wipe__meta{display:flex;flex-wrap:wrap;gap:30px;margin-top:26px;font-size:14px;color:var(--gray)}
+.wipe__meta b{color:var(--black);font-weight:500}
+.room{width:100%;height:100%}
+.room--render{background:linear-gradient(180deg,#161616,#0e0e0e)}
+.room--real{background:linear-gradient(180deg,#2a2a2a,#141414)}
+.render-line{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1.5}
+
+/* ============================================================
+   PORTFOLIO (Sheet 05) — grid of built rooms
+   ============================================================ */
+.pf__head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:40px}
+.pf__title{font-size:var(--fs-h2);font-weight:300;letter-spacing:-.02em;line-height:1.02;max-width:18ch}
+.pf__sub{font-size:14px;color:var(--gray);max-width:34ch}
+.pf__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pf__item{position:relative;overflow:hidden;background:var(--surface);display:block}
+.pf__item a{display:block;position:relative}
+.pf__img{aspect-ratio:4/5;width:100%;object-fit:cover;display:block;transition:transform var(--t-med) var(--ease)}
+.pf__item:hover .pf__img{transform:scale(1.04)}
+.pf__cap{position:absolute;left:0;right:0;bottom:0;padding:18px 18px 16px;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0));color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.pf__name{font-size:16px;font-weight:400;letter-spacing:-.01em}
+.pf__tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.72);white-space:nowrap}
+.pf__more{margin-top:30px}
+@media (max-width:980px){ .pf__grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){ .pf__grid{grid-template-columns:1fr} }
+
+/* ============================================================
+   MATERIAL INTERLUDE
+   ============================================================ */
+.mat{background:var(--black);color:var(--white);overflow:hidden}
+.mat__row{display:flex;align-items:center;gap:clamp(20px,5vw,80px);padding:clamp(40px,7vh,90px) var(--pad-x);border-top:1px solid var(--line-inv);max-width:var(--maxw);margin-inline:auto}
+.mat__row:first-child{border-top:0}
+.mat__word{font-size:clamp(40px,9vw,128px);font-weight:300;letter-spacing:-.03em;line-height:.9;flex:0 0 auto}
+.mat__word em{font-style:normal;color:var(--gray);font-family:var(--mono);font-size:.2em;letter-spacing:.1em;display:block;margin-top:14px}
+.mat__desc{max-width:34ch;font-size:16px;color:rgba(255,255,255,.72);margin-left:auto}
+.mat__swatch{width:84px;height:84px;flex:0 0 auto;border:1px solid var(--line-inv);background-size:cover}
+
+/* ============================================================
+   PROCESS
+   ============================================================ */
+.proc__head{font-size:var(--fs-h2);font-weight:300;letter-spacing:-.02em;line-height:1.02;max-width:18ch;margin-bottom:48px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--white);padding:34px 28px}
+.step__n{font-family:var(--mono);font-size:12px;color:var(--gray);letter-spacing:.06em;margin-bottom:14px}
+.step__t{font-size:22px;font-weight:400;margin-bottom:12px}
+.step__txt{font-size:15px;color:#444;line-height:1.55}
+.step__you{margin-top:14px;font-size:13px;color:var(--black);border-top:1px solid var(--line);padding-top:12px}
+.step__you b{font-weight:500}
+
+/* ============================================================
+   JOURNAL
+   ============================================================ */
+.jr__head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:40px}
+.jr__title{font-size:var(--fs-h2);font-weight:300;letter-spacing:-.02em;line-height:1.02}
+.jr__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.art{border:1px solid var(--line);background:var(--white);display:flex;flex-direction:column;transition:transform var(--t-fast) var(--ease)}
+.art:hover{transform:translateY(-3px)}
+.art__img{aspect-ratio:3/2;background:var(--surface);position:relative;overflow:hidden}
+.art__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform var(--t-med) var(--ease)}
+.art:hover .art__img img{transform:scale(1.04)}
+.art__body{padding:22px}
+.art__cat{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray)}
+.art__t{font-size:19px;font-weight:400;margin:10px 0 8px;line-height:1.25}
+.art__meta{font-size:13px;color:var(--gray);font-family:var(--mono);letter-spacing:.02em}
+
+/* ============================================================
+   FOOTER CONVERSION
+   ============================================================ */
+.foot{background:var(--black);color:var(--white);padding:clamp(60px,10vh,120px) var(--pad-x) 36px}
+.foot__inner{max-width:var(--maxw);margin-inline:auto}
+.foot__cta{font-size:clamp(34px,6vw,76px);font-weight:300;letter-spacing:-.03em;line-height:1.0;max-width:16ch;margin-bottom:14px}
+.foot__sub{font-size:16px;color:rgba(255,255,255,.7);max-width:46ch;margin-bottom:30px}
+.foot__links{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:64px}
+.foot__cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;padding-top:40px;border-top:1px solid var(--line-inv)}
+.foot__cols h4{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:16px;font-weight:500}
+.foot__cols ul{list-style:none}
+.foot__cols li{padding:5px 0;font-size:14px;opacity:.85}
+.foot__cols a:hover{opacity:1;text-decoration:underline}
+.foot__brand p{font-size:14px;color:rgba(255,255,255,.7);max-width:34ch;margin-top:14px}
+.foot__legal{margin-top:48px;padding-top:22px;border-top:1px solid var(--line-inv);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--gray);font-family:var(--mono);letter-spacing:.02em}
+
+/* ============================================================
+   REVEAL + RESPONSIVE
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity var(--t-slow) var(--ease),transform var(--t-slow) var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---- Header responsive ---- */
+@media (max-width:1024px){
+  .nav{gap:20px}
+  .nav a{font-size:13px}
+}
+@media (max-width:980px){
+  .svc__grid{grid-template-columns:1fr;gap:28px}
+  .proof,.steps,.jr__grid{grid-template-columns:1fr}
+  .foot__cols{grid-template-columns:1fr 1fr;gap:24px}
+  .nav,.cta-row .pill,.cta-row .wsp{display:none}
+  .menu-btn{display:inline-flex;background:transparent;border:1px solid var(--line-inv);color:#fff;padding:10px 14px;border-radius:999px;font-size:13px}
+  .mega{display:none}
+  .mat__desc{margin-left:0;width:100%}
+  .mat__row{flex-wrap:wrap}
+}
+@media (max-width:640px){
+  .header{padding:14px var(--pad-x);gap:16px}
+  .brand{font-size:13px}
+  .menu-btn{padding:8px 12px;font-size:12px}
+  .foot__cols{grid-template-columns:1fr}
+  .foot__cols h4{margin-bottom:12px}
+  .foot__cols ul li{padding:4px 0;font-size:13px}
+  .foot__links{gap:10px;margin-bottom:40px}
+  .foot__cta{font-size:clamp(28px,8vw,48px)}
+  .foot__sub{font-size:15px}
+}
+@media (max-width:560px){
+  .foot__cols{grid-template-columns:1fr}
+  .hero__support{font-size:15px}
+  .hero__word{-webkit-text-stroke-width:1px}
+  .mobile-nav a{font-size:clamp(22px,8vw,32px);padding:14px 0}
+  .mobile-nav .mn-cta{font-size:14px;padding:12px 18px}
+}
+
+/* Mobile nav improvements */
+@media (max-width:980px){
+  .mobile-nav{
+    justify-content:flex-start;
+    padding-top:80px;
+    gap:0;
+  }
+  .mobile-nav a{
+    font-size:clamp(20px,6vw,28px);
+    padding:16px 0;
+    border-bottom:1px solid var(--line-inv);
+    opacity:0.9;
+    transition:opacity var(--t-fast);
+  }
+  .mobile-nav a:hover,.mobile-nav a:focus{opacity:1}
+  .mobile-nav .mn-cta{
+    margin-top:32px;
+    font-size:15px;
+    padding:14px 24px;
+  }
+  .mn-close{
+    top:20px;
+    right:var(--pad-x);
+    font-size:12px;
+    z-index:2;
+  }
+}
+
+/* Tablet: 768px - show nav but compact */
+@media (min-width:981px) and (max-width:1199px){
+  .nav{gap:18px}
+  .nav a{font-size:13px}
+  .pill{padding:10px 16px;font-size:13px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .hero.in .hero__head .ln > span,
+  .hero__head .ln > span{transform:none !important;opacity:1 !important;transition:none !important}
+  .hero__copy{opacity:1;transform:none;transition:none}
+  .draw-line{stroke-dashoffset:0 !important;transition:none !important}
+  .hero__draw .layer-real{opacity:1 !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <a class="brand" href="#top" aria-label="Woodex Interior home">Woodex</a>
+  <nav class="nav" aria-label="Primary">
+    <a href="about.html">About</a>
+    <div class="has-mega">
+      <a href="#services" aria-haspopup="true">Services</a>
+      <div class="mega" role="menu" aria-label="Services">
+        <div class="mega__intro">
+          <span class="sheet">What we draw &amp; build</span>
+          <p class="mega__lede">One studio, every layer of the interior — from the first 3D plan to the last join.</p>
+        </div>
+        <ul class="mega__list">
+          <li class="mega__row" role="menuitem"><span class="mega__n">01</span><span class="mega__t">Interior Design</span><span class="mega__d">Space planning, mood &amp; material direction for homes and workplaces.</span></li>
+          <li class="mega__row" role="menuitem"><span class="mega__n">02</span><span class="mega__t">Fit-Out</span><span class="mega__d">Commercial &amp; residential fit-outs delivered to the approved plan.</span></li>
+          <li class="mega__row" role="menuitem"><span class="mega__n">03</span><span class="mega__t">Hospitality</span><span class="mega__d">Restaurants, cafes &amp; guest spaces built for atmosphere.</span></li>
+          <li class="mega__row" role="menuitem"><span class="mega__n">04</span><span class="mega__t">Custom Furniture &amp; Joinery</span><span class="mega__d">In-house timber joinery, made to the millimetre.</span></li>
+          <li class="mega__row" role="menuitem"><span class="mega__n">05</span><span class="mega__t">3D Studio</span><span class="mega__d">Approved 3D plans before a single line is built.</span></li>
+        </ul>
+        <a class="mega__cta" href="contact.html">Start with your floor plan <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <a href="#work">Portfolio</a>
+    <a href="#journal">Journal</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="cta-row">
+    <a class="pill" href="contact.html">Book a consultation <span class="arrow" aria-hidden="true">→</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="mobilenav">Menu</button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobilenav" aria-label="Mobile" hidden>
+  <button class="mn-close" aria-label="Close menu">Close</button>
+  <a href="about.html">About</a>
+  <a href="#services">Services</a>
+  <a href="#work">Portfolio</a>
+  <a href="#journal">Journal</a>
+  <a href="contact.html">Contact</a>
+  <a class="mn-cta" href="contact.html">Book a consultation</a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero__bg"></div>
+
+  <div class="hero__draw" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g class="layer-real">
+        <defs>
+          <linearGradient id="hwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33312f"/><stop offset="1" stop-color="#161514"/></linearGradient>
+          <linearGradient id="hwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b6258"/><stop offset="1" stop-color="#48433b"/></linearGradient>
+          <radialGradient id="hlight" cx="0.66" cy="0.32" r="0.8"><stop offset="0" stop-color="rgba(255,255,255,.30)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/></radialGradient>
+        </defs>
+        <rect x="120" y="120" width="1200" height="620" fill="url(#hwall)"/>
+        <rect x="120" y="120" width="1200" height="620" fill="url(#hlight)"/>
+        <rect x="120" y="740" width="1200" height="120" fill="#0e0e0e"/>
+        <rect x="760" y="500" width="380" height="240" fill="url(#hwood)"/>
+        <line x1="760" y1="620" x2="1140" y2="620" stroke="#2a2620" stroke-width="2"/>
+        <line x1="950" y1="500" x2="950" y2="740" stroke="#2a2620" stroke-width="2"/>
+        <circle cx="1140" cy="565" r="9" fill="#cfc6b8"/>
+        <rect x="220" y="560" width="240" height="180" fill="#2b2b2b"/>
+        <rect x="200" y="120" width="70" height="620" fill="rgba(255,255,255,.05)"/>
+      </g>
+      <g>
+        <line class="draw-line" style="--len:2400" x1="120" y1="120" x2="1320" y2="120"/>
+        <line class="draw-line" style="--len:1240" x1="1320" y1="120" x2="1320" y2="740"/>
+        <line class="draw-line" style="--len:1200" x1="120" y1="740" x2="1320" y2="740"/>
+        <line class="draw-line" style="--len:2400" x1="120" y1="120" x2="120" y2="740"/>
+        <line class="draw-line" style="--len:640" x1="520" y1="740" x2="680" y2="540"/>
+        <line class="draw-line" style="--len:640" x1="680" y1="540" x2="1320" y2="540"/>
+        <line class="draw-line" style="--len:200" x1="680" y1="540" x2="680" y2="740"/>
+        <rect class="draw-line" style="--len:1240" x="760" y="500" width="380" height="240"/>
+        <line class="draw-line" style="--len:380" x1="760" y1="620" x2="1140" y2="620"/>
+        <line class="draw-line" style="--len:240" x1="950" y1="500" x2="950" y2="740"/>
+        <circle class="draw-line" style="--len:60" cx="1140" cy="565" r="9"/>
+        <rect class="draw-line" style="--len:840" x="220" y="560" width="240" height="180"/>
+        <line class="dim" x1="120" y1="800" x2="1320" y2="800"/>
+        <line class="dim" x1="120" y1="790" x2="120" y2="810"/>
+        <line class="dim" x1="1320" y1="790" x2="1320" y2="810"/>
+        <text class="dimtxt" x="700" y="822">7.20 m — Living / Drawing</text>
+        <text class="tag" x="120" y="100">PLAN — GROUND FLOOR</text>
+        <text class="tag" x="1240" y="100" text-anchor="end">SCALE 1:50</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero__inner">
+    <p class="eyebrow hero__eyebrow">Woodex Interior — Pakistan</p>
+    <h1 class="hero__head" id="hero-head">
+      <span class="ln"><span>See the space</span></span>
+      <span class="ln"><span>before it exists.</span></span>
+    </h1>
+    <div class="hero__copy">
+      <a class="pill" href="contact.html">Book a consultation <span class="arrow" aria-hidden="true">→</span></a>
+      <p class="hero__support">We draw your interior as an approved 3D plan, you sign it off, then we build exactly that — <b>one team, one scope, no surprises on handover day.</b></p>
+    </div>
+  </div>
+
+  <div class="hero__word" aria-hidden="true">SPACES</div>
+</section>
+
+<!-- ============ APPROACH ============ -->
+<section class="section approach reveal" id="approach">
+  <div class="shead"><span class="sheet">Sheet 02 / Approach</span><span class="rule"></span></div>
+  <h2 class="approach__head">A different kind of interior studio</h2>
+  <p class="approach__lead">We show you the finished space in <b>3D first</b>. You approve it. Then we build exactly that, one team, one scope, no surprises on handover day.</p>
+  <div class="proof">
+    <div class="proof__cell">
+      <div class="proof__num">CLARITY</div>
+      <div class="proof__title">You see it before we build</div>
+      <p class="proof__txt">A fully rendered view of your space, approved by you, before any work begins.</p>
+    </div>
+    <div class="proof__cell">
+      <div class="proof__num">CONTROL</div>
+      <div class="proof__title">Fixed, itemized scope</div>
+      <p class="proof__txt">Material, joinery, and cost are agreed up front. Changes are priced, never assumed.</p>
+    </div>
+    <div class="proof__cell">
+      <div class="proof__num">CRAFT</div>
+      <div class="proof__title">Built by one team</div>
+      <p class="proof__txt">In-house design, joinery, and site execution, accountable from sketch to handover.</p>
+    </div>
+  </div>
+  <p class="fear">Most interior projects go wrong the same way: vague scope, rising costs, late delivery. Woodex is built so that doesn't happen to you.</p>
+</section>
+
+<!-- ============ SERVICES SWITCHER ============ -->
+<section class="section svc reveal" id="services">
+  <div class="shead"><span class="sheet">Sheet 03 / Services</span><span class="rule"></span></div>
+  <h2 class="svc__head">One process. Every layer of the interior.</h2>
+  <div class="svc__grid">
+    <div class="svc__list" role="tablist" aria-label="Core services">
+      <button class="svc__item" role="tab" aria-selected="true" data-i="0"><span class="n">01</span><span class="t">Interior Design</span><span class="a" aria-hidden="true">→</span></button>
+      <button class="svc__item" role="tab" aria-selected="false" data-i="1"><span class="n">02</span><span class="t">Commercial Interior</span><span class="a" aria-hidden="true">→</span></button>
+      <button class="svc__item" role="tab" aria-selected="false" data-i="2"><span class="n">03</span><span class="t">Residential Interior</span><span class="a" aria-hidden="true">→</span></button>
+      <button class="svc__item" role="tab" aria-selected="false" data-i="3"><span class="n">04</span><span class="t">Fit-Out</span><span class="a" aria-hidden="true">→</span></button>
+      <button class="svc__item" role="tab" aria-selected="false" data-i="4"><span class="n">05</span><span class="t">Hospitality Spaces</span><span class="a" aria-hidden="true">→</span></button>
+      <button class="svc__item" role="tab" aria-selected="false" data-i="5"><span class="n">06</span><span class="t">Joinery &amp; Furniture</span><span class="a" aria-hidden="true">→</span></button>
+    </div>
+    <div class="svc__panel">
+      <div class="svc__pane" aria-hidden="false" style="--pbg:url(images/9YB_w5NdwZDfyZGz4b3nuI33umzD_CJRkZlmu-saPVk.jpg)">
+        <h3>Interior Design</h3><p>Space planning, mood, and material direction for homes and workplaces that feel considered, not decorated.</p><span class="route">Explore service →</span>
+      </div>
+      <div class="svc__pane" aria-hidden="true" style="--pbg:url(images/n79J2PeX9ZcFmb8MPm4hXFmRw-HxQaoNCNd_lxvxPjA.jpg)">
+        <h3>Commercial Interior</h3><p>Offices, retail, and brand spaces designed around how people actually move, work, and buy.</p><span class="route">Explore service →</span>
+      </div>
+      <div class="svc__pane" aria-hidden="true" style="--pbg:url(images/bcf9127d-df8d-4cfc-9731-611e3e449f63.jpg)">
+        <h3>Residential Interior</h3><p>Complete homes shaped around the way you live, from the entry to the last detail.</p><span class="route">Explore service →</span>
+      </div>
+      <div class="svc__pane" aria-hidden="true" style="--pbg:url(images/91177161-da7b-4466-b3c7-64987956f903.jpg)">
+        <h3>Fit-Out</h3><p>Turnkey execution of offices, commercial, and residential shells, coordinated end to end.</p><span class="route">Explore service →</span>
+      </div>
+      <div class="svc__pane" aria-hidden="true" style="--pbg:url(images/3YNxOCxKLtJllPx6qTAudEON7zoPLBEujbgRA_ZnHTI.jpg)">
+        <h3>Hospitality Spaces</h3><p>Restaurants and cafes with a point of view, atmosphere, flow, and durability in one plan.</p><span class="route">Explore service →</span>
+      </div>
+      <div class="svc__pane" aria-hidden="true" style="--pbg:url(images/eKl_1iPYDEvVLVCZ933yft9I6JV5iA_eypoXawOA1Qw.jpg)">
+        <h3>Joinery &amp; Furniture</h3><p>Custom cabinetry, wardrobes, and bespoke pieces made in-house to your exact space.</p><span class="route">Explore service →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIGNATURE: 3D -> REALITY ============ -->
+<section class="section--wide section--dark reveal" id="work" style="padding-block:var(--sec-y)">
+  <div class="section" style="padding-inline:0">
+    <div class="shead"><span class="sheet">Sheet 04 / Selected work</span><span class="rule"></span></div>
+    <div class="wipe__head">
+      <h2 class="wipe__title">See the space. Then see it built.</h2>
+      <p class="wipe__hint">Drag the handle — the approved plan becomes the finished room. This is exactly how we hand over.</p>
+    </div>
+  </div>
+  <div class="section" style="padding-inline:var(--pad-x);padding-top:0">
+    <figure class="compare" id="compare" style="--split:50%">
+      <span class="compare__tag compare__tag--render">Approved plan</span>
+      <span class="compare__tag compare__tag--real">Built reality</span>
+      <div class="compare__layer compare__render" aria-hidden="true">
+        <svg class="room room--render" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+          <rect class="render-line" x="120" y="120" width="1360" height="660"/>
+          <line class="render-line" x1="120" y1="780" x2="1480" y2="780"/>
+          <line class="render-line" x1="520" y1="780" x2="700" y2="520"/>
+          <line class="render-line" x1="700" y1="520" x2="1480" y2="520"/>
+          <line class="render-line" x1="700" y1="520" x2="700" y2="780"/>
+          <rect class="render-line" x="860" y="560" width="380" height="220"/>
+          <line class="render-line" x1="860" y1="670" x2="1240" y2="670"/>
+          <line class="render-line" x1="1050" y1="560" x2="1050" y2="780"/>
+          <circle class="render-line" cx="1240" cy="620" r="8"/>
+          <rect class="render-line" x="220" y="600" width="220" height="180"/>
+        </svg>
+      </div>
+      <div class="compare__layer compare__reality" aria-hidden="true">
+        <img src="images/fPKJjbSo_b9tk6IJ3U7o7mcw_3Yr7XknnxOhnuv-XtQ.jpg" alt="" style="width:100%;height:100%;object-fit:cover" />
+      </div>
+      <span class="compare__handle" aria-hidden="true"></span>
+      <button class="compare__knob" id="knob" aria-label="Reveal built reality. Use left and right arrow keys.">⟷</button>
+      <figcaption>The Gulberg Residence — Lahore · Residence · 14 weeks</figcaption>
+    </figure>
+    <div class="wipe__meta">
+      <span><b>Scope:</b> full-home interior</span>
+      <span><b>Method:</b> approved 3D → single build team</span>
+      <span><b>Result:</b> delivered to approved plan</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTFOLIO (Sheet 05) ============ -->
+<section class="section pf reveal" id="portfolio">
+  <div class="shead"><span class="sheet">Sheet 05 / Portfolio</span><span class="rule"></span></div>
+  <div class="pf__head">
+    <h2 class="pf__title">Rooms we have drawn and built.</h2>
+    <p class="pf__sub">A selection across homes and commercial interiors. Every project began as an approved plan.</p>
+  </div>
+  <div class="pf__grid">
+    <div class="pf__item"><a href="contact.html"><img class="pf__img" src="images/oGIcztzaEH8zFjEYXK0r0XEXupFVvo3Jh8b3L-DBVgk.jpg" alt="Living room with warm timber and soft daylight" loading="lazy" /><span class="pf__cap"><span class="pf__name">Living Room</span><span class="pf__tag">Residence</span></span></a></div>
+    <div class="pf__item"><a href="contact.html"><img class="pf__img" src="images/RPHA3kOX1_A51NdosuITdYIS_Fa3jRbRwiRCz-r79Zo.jpg" alt="Bedroom with built-in wardrobe and calm palette" loading="lazy" /><span class="pf__cap"><span class="pf__name">Bedroom</span><span class="pf__tag">Residence</span></span></a></div>
+    <div class="pf__item"><a href="contact.html"><img class="pf__img" src="images/ykt6nqXucbeq86DoHvaHKFOta-OVOYHM5mInnVs6uII.jpg" alt="Lounge or hospitality seating with low daylight" loading="lazy" /><span class="pf__cap"><span class="pf__name">Lounge</span><span class="pf__tag">Hospitality</span></span></a></div>
+    <div class="pf__item"><a href="contact.html"><img class="pf__img" src="images/9YB_w5NdwZDfyZGz4b3nuI33umzD_CJRkZlmu-saPVk.jpg" alt="Open-plan living and dining interior" loading="lazy" /><span class="pf__cap"><span class="pf__name">Open Plan</span><span class="pf__tag">Residence</span></span></a></div>
+    <div class="pf__item"><a href="contact.html"><img class="pf__img" src="images/bcf9127d-df8d-4cfc-9731-611e3e449f63.jpg" alt="Residential interior with timber joinery" loading="lazy" /><span class="pf__cap"><span class="pf__name">Family Room</span><span class="pf__tag">Residence</span></span></a></div>
+    <div class="pf__item"><a href="contact.html"><img class="pf__img" src="images/91177161-da7b-4466-b3c7-64987956f903.jpg" alt="Built-out interior shell ready for fit-out" loading="lazy" /><span class="pf__cap"><span class="pf__name">Fit-Out</span><span class="pf__tag">Commercial</span></span></a></div>
+  </div>
+  <div class="pf__more"><a class="wsp" href="#portfolio" style="color:var(--gray)">View full portfolio →</a></div>
+</section>
+
+<!-- ============ MATERIAL INTERLUDE ============ -->
+<section class="mat reveal" aria-label="Material detail">
+  <div class="mat__row">
+    <div class="mat__word">GRAIN<em>fig. 01</em></div>
+    <div class="mat__swatch" style="background-image:url(images/4d8308ae-5efd-4347-bbc9-eccba79aa737.jpg)"></div>
+    <p class="mat__desc">Real timber, graded and joined so the line of the grain runs uninterrupted across a room.</p>
+  </div>
+  <div class="mat__row">
+    <div class="mat__word">LIGHT<em>fig. 02</em></div>
+    <div class="mat__swatch" style="background-image:url(images/1e44f940-9050-4943-9893-08e87acd5de2.jpg)"></div>
+    <p class="mat__desc">Light is planned like a material, where it falls decides where you stand, sit, and pause.</p>
+  </div>
+  <div class="mat__row">
+    <div class="mat__word">FORM<em>fig. 03</em></div>
+    <div class="mat__swatch" style="background-image:url(images/61e35e8f-2f15-418a-a4cf-ecb278e00a30.jpg)"></div>
+    <p class="mat__desc">Proportion does the quiet work. Nothing is added that the space does not need.</p>
+  </div>
+  <div class="mat__row">
+    <div class="mat__word">DETAIL<em>fig. 04</em></div>
+    <div class="mat__swatch" style="background-image:url(images/ac3a2f57-22f2-4e1d-a209-8cb84925335d.jpg)"></div>
+    <p class="mat__desc">Handles, edges, and joins, checked by the same team that drew them. That is the difference you feel.</p>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section proc reveal" id="process">
+  <div class="shead"><span class="sheet">Sheet 06 / Process</span><span class="rule"></span></div>
+  <h2 class="proc__head">A clear path from first idea to final handover.</h2>
+  <div class="steps">
+    <div class="step"><div class="step__n">Step 01</div><div class="step__t">Discovery</div><p class="step__txt">We learn how you live and work, measure the space, and capture what is and isn't working.</p><div class="step__you">You decide: <b>share your brief &amp; floor plan</b></div></div>
+    <div class="step"><div class="step__n">Step 02</div><div class="step__t">Concept &amp; 3D</div><p class="step__txt">Layout, mood, and material direction, shown as a full 3D view of your space.</p><div class="step__you">You decide: <b>approve the 3D</b></div></div>
+    <div class="step"><div class="step__n">Step 03</div><div class="step__t">Scope &amp; Pricing</div><p class="step__txt">A fixed, itemized scope with material and cost agreed before any work starts.</p><div class="step__you">You decide: <b>approve the scope</b></div></div>
+    <div class="step"><div class="step__n">Step 04</div><div class="step__t">Build Phase</div><p class="step__txt">Production, procurement, and site coordination handled by one team.</p><div class="step__you">You decide: <b>provide site access</b></div></div>
+    <div class="step"><div class="step__n">Step 05</div><div class="step__t">Snagging</div><p class="step__txt">Every detail checked and finished to the approved standard before you see it.</p><div class="step__you">You decide: <b>review the walkthrough</b></div></div>
+    <div class="step"><div class="step__n">Step 06</div><div class="step__t">Handover</div><p class="step__txt">Documented handover and aftercare, exactly as rendered.</p><div class="step__you">You decide: <b>move in</b></div></div>
+  </div>
+</section>
+
+<!-- ============ JOURNAL ============ -->
+<section class="section jr reveal" id="journal">
+  <div class="shead"><span class="sheet">Sheet 07 / Journal</span><span class="rule"></span></div>
+  <div class="jr__head">
+    <h2 class="jr__title">From the journal</h2>
+    <a class="wsp" href="#journal" style="color:var(--gray)">All articles →</a>
+  </div>
+  <div class="jr__grid">
+    <article class="art"><div class="art__img"><img src="images/SWCcl_JgSh38FIinH7DXNE6M65ytYqZ82NFYj__OA-c.jpg" alt="A planned living room with warm timber joinery" loading="lazy" /></div><div class="art__body"><div class="art__cat">Planning</div><div class="art__t">How to plan a home interior project in Pakistan</div><div class="art__meta">8 min read</div></div></article>
+    <article class="art"><div class="art__img"><img src="images/yzzZ3byAkDT3ku2XwYxZqLLS2tjX0Hm-3ONtxWF5bJ0.jpg" alt="Walnut and oak cabinetry in a residential kitchen" loading="lazy" /></div><div class="art__body"><div class="art__cat">Materials</div><div class="art__t">Oak, walnut, or painted cabinetry: choosing a finish</div><div class="art__meta">6 min read</div></div></article>
+    <article class="art"><div class="art__img"><img src="images/Rp67_tJ2FWRMj7NDguHumLnLsAKgbP9LguQuFcUCvW8.jpg" alt="Approved 3D plan beside a finished room" loading="lazy" /></div><div class="art__body"><div class="art__cat">Process</div><div class="art__t">How 3D approval prevents expensive changes</div><div class="art__meta">5 min read</div></div></article>
+  </div>
+</section>
+
+<!-- ============ FOOTER CONVERSION ============ -->
+<footer class="foot" id="contact">
+  <div class="foot__inner">
+    <h2 class="foot__cta">Thoughtful spaces. Lasting detail.</h2>
+    <p class="foot__sub">Share your floor plan and the way you live. We'll return a budget range and a clear next step — usually within 48 hours.</p>
+    <div class="foot__links">
+      <a class="pill" href="contact.html">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="foot__cols">
+      <div class="foot__brand">
+        <div class="brand" style="color:#fff">Woodex Interior</div>
+        <p>A design-build studio. We show you the finished space in 3D, you approve it, and we build exactly that.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="about.html">About</a></li><li><a href="#services">Services</a></li><li><a href="#work">Portfolio</a></li><li><a href="#process">Process</a></li><li><a href="#journal">Journal</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#services">Interior Design</a></li><li><a href="#services">Fit-Out</a></li><li><a href="#services">Hospitality</a></li><li><a href="#services">Joinery</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="contact.html#whatsapp">WhatsApp</a></li><li><a href="contact.html">Email</a></li><li>Studio — Lahore</li><li>Mon–Sat</li></ul></div>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Woodex Interior. All rights reserved.</span>
+      <span><a href="#top">Privacy</a> · <a href="#top">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var header = document.getElementById("header");
+  function onScroll(){ header.classList.toggle("is-solid", window.scrollY > window.innerHeight*0.7); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  var hero = document.getElementById("top");
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ hero.classList.add("in"); }); });
+
+  var items=Array.prototype.slice.call(document.querySelectorAll(".svc__item"));
+  var panes=Array.prototype.slice.call(document.querySelectorAll(".svc__pane"));
+  function selectSvc(i){ items.forEach(function(it,k){it.setAttribute("aria-selected",k===i?"true":"false");});
+    panes.forEach(function(p,k){p.setAttribute("aria-hidden",k===i?"false":"true");}); }
+  items.forEach(function(it){ it.addEventListener("click",function(){ selectSvc(+it.dataset.i); });
+    it.addEventListener("keydown",function(e){ if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();var n=(+it.dataset.i+1)%items.length;items[n].focus();selectSvc(n);} if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();var p=(+it.dataset.i-1+items.length)%items.length;items[p].focus();selectSvc(p);} }); });
+
+  var cmp=document.getElementById("compare"), knob=document.getElementById("knob"), dragging=false;
+  function setSplit(pct){ pct=Math.max(2,Math.min(98,pct)); cmp.style.setProperty("--split",pct+"%"); }
+  function pctFromX(x){ var r=cmp.getBoundingClientRect(); return ((x-r.left)/r.width)*100; }
+  if(knob){
+    knob.addEventListener("pointerdown",function(e){ dragging=true; knob.setPointerCapture(e.pointerId); });
+    knob.addEventListener("keydown",function(e){ var cur=parseFloat(cmp.style.getPropertyValue("--split"))||50;
+      if(e.key==="ArrowLeft"){e.preventDefault();setSplit(cur-4);} if(e.key==="ArrowRight"){e.preventDefault();setSplit(cur+4);} });
+  }
+  if(cmp){
+    cmp.addEventListener("pointerdown",function(e){ dragging=true; setSplit(pctFromX(e.clientX)); });
+    window.addEventListener("pointermove",function(e){ if(dragging) setSplit(pctFromX(e.clientX)); });
+    window.addEventListener("pointerup",function(){ dragging=false; });
+    if(!reduce){ var s=0,iv=setInterval(function(){ s+=2; if(s>=50){clearInterval(iv);return;} setSplit(s); },16); }
+  }
+
+  var reveals=Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if("IntersectionObserver" in window && !reduce){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }); },{threshold:0.12});
+    reveals.forEach(function(r){ io.observe(r); });
+  } else { reveals.forEach(function(r){ r.classList.add("in"); }); }
+
+  var mb=document.querySelector(".menu-btn"), mn=document.getElementById("mobilenav"), mnClose=mn&&mn.querySelector(".mn-close");
+  function setMenu(open){
+    if(!mb||!mn) return;
+    mn.hidden=!open; mn.classList.toggle("open",open);
+    mb.setAttribute("aria-expanded",open?"true":"false");
+    document.body.style.overflow=open?"hidden":"";
+    if(open) mnClose&&mnClose.focus(); else mb.focus();
+  }
+  if(mb){ mb.addEventListener("click",function(){ setMenu(mn.hidden); }); }
+  if(mnClose){ mnClose.addEventListener("click",function(){ setMenu(false); }); }
+  if(mn){ Array.prototype.slice.call(mn.querySelectorAll("a")).forEach(function(a){ a.addEventListener("click",function(){ setMenu(false); }); });
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&mn.classList.contains("open")) setMenu(false); }); }
+})();
+</script>
+</body>
+</html>

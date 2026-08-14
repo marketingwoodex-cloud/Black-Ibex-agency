@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Woodex — Section Inspector (Test)</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Minimal styles for testing */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Switzer', sans-serif; background: #111; color: #fff; }
+    .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0a0a0a; }
+    .section { padding: 80px 40px; border-bottom: 1px solid #333; }
+    h1 { font-size: 48px; font-weight: 300; }
+    h2 { font-size: 32px; margin-bottom: 20px; }
+    p { color: #888; max-width: 600px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="hero" id="top">
+    <div>
+      <h1>Hero Section</h1>
+      <p>This is the hero section</p>
+    </div>
+  </div>
+  
+  <div class="section" id="approach">
+    <h2>Approach Section</h2>
+    <p>This is the approach section</p>
+  </div>
+  
+  <div class="section" id="services">
+    <h2>Services Section</h2>
+    <p>This is the services section</p>
+  </div>
+  
+  <div class="section" id="work">
+    <h2>3D → Reality Section</h2>
+    <p>This is the portfolio compare section</p>
+  </div>
+  
+  <div class="section" id="portfolio">
+    <h2>Portfolio Grid Section</h2>
+    <p>This is the portfolio grid section</p>
+  </div>
+  
+  <div class="section" id="process">
+    <h2>Process Section</h2>
+    <p>This is the process section</p>
+  </div>
+  
+  <div class="section" id="journal">
+    <h2>Journal Section</h2>
+    <p>This is the journal section</p>
+  </div>
+  
+  <div class="section" id="contact" style="background: #0a0a0a;">
+    <h2>Footer Section</h2>
+    <p>This is the footer/contact section</p>
+  </div>
+
+  <script src="section-inspector-v2.js"></script>
+</body>
+</html>

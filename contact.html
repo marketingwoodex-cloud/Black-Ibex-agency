@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Woodex Interior — Start a project</title>
+<meta name="description" content="Start a Woodex Interior project. Send your floor plan on WhatsApp or share it here, and get a budget range and a clear next step — usually within 48 hours." />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   WOODEX — point of view: "Drawn, then built."
+   Contact surface. Inherits the homepage design system:
+   4-color monochrome, Switzer + IBM Plex Mono, sheet labels.
+   ============================================================ */
+
+:root{
+  --black:#111111;
+  --white:#ffffff;
+  --gray:#888888;
+  --surface:#E6E6E6;
+  --line:rgba(17,17,17,.14);
+  --line-inv:rgba(255,255,255,.16);
+  --wash:rgba(17,17,17,.55);
+
+  --maxw:1320px;
+  --pad-x:clamp(20px,5vw,72px);
+  --sec-y:clamp(72px,11vh,150px);
+
+  --fs-eyebrow:12px;
+  --fs-body:18px;
+  --fs-h2:clamp(34px,5vw,60px);
+  --fs-hero:clamp(44px,8.2vw,112px);
+
+  --sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --t-fast:220ms;
+  --t-med:520ms;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--white);
+  color:var(--black);
+  font-size:var(--fs-body);
+  line-height:1.6;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,textarea,select{font:inherit}
+
+/* mono utility — the "drawing sheet" voice */
+.sheet{
+  font-family:var(--mono);
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gray);font-weight:500;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:var(--fs-eyebrow);
+  letter-spacing:.16em;text-transform:uppercase;font-weight:500;
+  color:var(--gray);
+}
+.section{
+  padding:var(--sec-y) var(--pad-x);
+  max-width:var(--maxw);margin-inline:auto;position:relative;
+}
+.section--dark{background:var(--black);color:var(--white)}
+
+:focus-visible{outline:2px solid var(--black);outline-offset:3px}
+.section--dark :focus-visible{outline-color:var(--white)}
+
+::selection{background:var(--black);color:var(--white)}
+.section--dark ::selection{background:var(--white);color:var(--black)}
+html{scrollbar-color:var(--black) var(--surface);scrollbar-width:thin}
+h1,h2,h3{text-wrap:balance}
+a:not(.pill):not(.brand){text-underline-offset:3px}
+
+/* ============================================================
+   HEADER (identical chrome to homepage)
+   ============================================================ */
+.header{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:18px var(--pad-x);
+  transition:background var(--t-med) var(--ease),color var(--t-med) var(--ease),border-color var(--t-med) var(--ease);
+  border-bottom:1px solid transparent;color:var(--white);
+}
+.header.is-solid{background:var(--black);border-bottom-color:var(--line-inv)}
+.brand{font-weight:500;letter-spacing:.22em;font-size:15px;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{font-size:14px;letter-spacing:.02em;opacity:.85;transition:opacity var(--t-fast)}
+.nav a:hover{opacity:1}
+.nav .has-mega{position:relative}
+.mega{
+  position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%) translateY(8px);
+  background:var(--white);color:var(--black);width:min(720px,86vw);padding:26px;
+  border:1px solid var(--line);opacity:0;visibility:hidden;
+  transition:opacity var(--t-fast),transform var(--t-fast);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.4);
+}
+.has-mega:hover .mega,.has-mega:focus-within .mega{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.mega__intro{margin-bottom:18px}
+.mega__lede{margin-top:6px;font-size:14px;color:var(--gray);max-width:46ch;line-height:1.5}
+.mega__list{list-style:none}
+.mega__row{display:grid;grid-template-columns:30px 1fr;gap:0 12px;padding:11px 0;border-top:1px solid var(--line);align-items:baseline}
+.mega__n{font-family:var(--mono);font-size:11px;color:var(--gray)}
+.mega__t{grid-column:2;font-size:16px;font-weight:400}
+.mega__d{grid-column:2;font-size:13px;color:var(--gray);line-height:1.5;margin-top:3px}
+.mega__cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:gap var(--t-fast)}
+.mega__cta:hover{gap:14px}
+
+.cta-row{display:flex;align-items:center;gap:14px}
+.pill{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--white);color:var(--black);padding:12px 20px;border-radius:999px;
+  font-size:14px;font-weight:500;letter-spacing:.01em;
+  transition:transform var(--t-fast) var(--ease),background var(--t-fast);
+}
+.pill:hover{transform:translateY(-1px)}
+.pill .arrow{width:22px;height:22px;border-radius:50%;border:1px solid var(--black);display:grid;place-items:center;font-size:11px;transition:transform var(--t-fast) var(--ease)}
+.pill:hover .arrow{transform:translate(2px,-1px)}
+.pill--ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.wsp{font-size:13px;letter-spacing:.02em;opacity:.9;display:inline-flex;gap:7px;align-items:center}
+
+.menu-btn{display:none}
+.mobile-nav{position:fixed;inset:0;z-index:49;background:var(--black);color:var(--white);
+  display:flex;flex-direction:column;justify-content:center;gap:6px;padding:var(--pad-x);
+  transform:translateY(-100%);visibility:hidden;transition:transform var(--t-med) var(--ease),visibility var(--t-med)}
+.mobile-nav.open{transform:none;visibility:visible}
+.mobile-nav a{font-size:clamp(26px,7vw,40px);font-weight:300;letter-spacing:-.02em;padding:10px 0;border-bottom:1px solid var(--line-inv)}
+.mobile-nav a:last-child{border-bottom:0}
+.mobile-nav .mn-cta{margin-top:24px;display:inline-flex;align-self:flex-start;background:var(--white);color:var(--black);padding:14px 22px;border-radius:999px;font-size:15px;font-weight:500}
+.mobile-nav .mn-close{position:absolute;top:18px;right:var(--pad-x);font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+
+/* ============================================================
+   CONTACT HERO
+   ============================================================ */
+.contact-hero{padding:160px var(--pad-x) 0;max-width:var(--maxw);margin-inline:auto}
+.contact-hero .eyebrow{margin-bottom:22px}
+.contact-hero h1{font-size:var(--fs-hero);font-weight:300;line-height:.98;letter-spacing:-.03em;max-width:14ch}
+.contact-hero h1 .ln{display:block}
+.contact-hero p{margin-top:30px;font-size:clamp(18px,2.4vw,24px);font-weight:300;max-width:42ch;color:#333}
+
+/* ============================================================
+   CONTACT BODY: form + side channel
+   ============================================================ */
+.contact{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(36px,6vw,90px);align-items:start;padding-top:0}
+.shead{display:flex;align-items:baseline;gap:18px;margin-bottom:30px}
+.shead .rule{flex:1;height:1px;background:var(--line);align-self:center}
+
+/* form */
+.cform{display:grid;gap:22px}
+.field{display:grid;gap:9px}
+.field label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray);font-weight:500}
+.field input,.field textarea,.field select{
+  width:100%;background:var(--white);border:1px solid var(--line);color:var(--black);
+  padding:14px 15px;font-size:16px;transition:border-color var(--t-fast),box-shadow var(--t-fast);
+}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--black);box-shadow:0 0 0 1px var(--black)}
+.field .err{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--black);text-transform:none;display:none}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--black);box-shadow:0 0 0 1px var(--black)}
+.field.invalid .err{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
+/* file drop */
+.drop{
+  border:1px dashed var(--line);padding:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  transition:border-color var(--t-fast),background var(--t-fast)}
+.drop.drag{border-color:var(--black);background:var(--surface)}
+.drop input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.drop label{font-size:14px;cursor:pointer;border-bottom:1px solid var(--black);padding-bottom:1px}
+.drop .fname{font-family:var(--mono);font-size:12px;color:var(--gray);letter-spacing:.03em}
+.drop .hint{font-size:12px;color:var(--gray);width:100%}
+
+.cform .submit{align-self:start;background:var(--black);color:var(--white);border:1px solid var(--black);padding:15px 26px;border-radius:999px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:10px;transition:transform var(--t-fast) var(--ease)}
+.cform .submit:hover{transform:translateY(-1px)}
+.cform .note{font-size:13px;color:var(--gray);max-width:48ch}
+.form-done{border:1px solid var(--black);padding:26px;display:none;flex-direction:column;gap:8px}
+.form-done.show{display:flex}
+.form-done h3{font-size:22px;font-weight:400}
+.form-done p{font-size:15px;color:#444}
+
+/* side channel */
+.side{position:sticky;top:120px;display:grid;gap:34px}
+.side__block{border-top:1px solid var(--line);padding-top:20px}
+.side__block h3{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);font-weight:500;margin-bottom:12px}
+.side__whats{display:flex;align-items:center;gap:14px;font-size:18px}
+.side__whats .dot{width:10px;height:10px;border-radius:50%;background:var(--black);flex:0 0 auto}
+.side__wa{font-size:15px;color:#444;max-width:30ch}
+.side__list{list-style:none;display:grid;gap:12px}
+.side__list li{font-size:15px;color:#333}
+.side__list b{font-weight:500;color:var(--black)}
+.side__steps{list-style:none;counter-reset:s;display:grid;gap:14px}
+.side__steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:15px;color:#333}
+.side__steps li::before{content:"0" counter(s);font-family:var(--mono);font-size:12px;color:var(--gray)}
+
+/* ============================================================
+   FOOTER (identical chrome)
+   ============================================================ */
+.foot{background:var(--black);color:var(--white);padding:var(--sec-y) var(--pad-x) 36px}
+.foot__inner{max-width:var(--maxw);margin-inline:auto}
+.foot__cta{font-size:clamp(34px,6vw,76px);font-weight:300;letter-spacing:-.03em;line-height:1.0;max-width:16ch;margin-bottom:14px}
+.foot__sub{font-size:16px;color:rgba(255,255,255,.7);max-width:46ch;margin-bottom:30px}
+.foot__links{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:64px}
+.foot__cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;padding-top:40px;border-top:1px solid var(--line-inv)}
+.foot__cols h4{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:16px;font-weight:500}
+.foot__cols ul{list-style:none}
+.foot__cols li{padding:5px 0;font-size:14px;opacity:.85}
+.foot__cols a:hover{opacity:1;text-decoration:underline}
+.foot__brand p{font-size:14px;color:rgba(255,255,255,.7);max-width:34ch;margin-top:14px}
+.foot__legal{margin-top:48px;padding-top:22px;border-top:1px solid var(--line-inv);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--gray);font-family:var(--mono);letter-spacing:.02em}
+
+/* ============================================================
+   RESPONSIVE + MOTION
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity var(--t-med) var(--ease),transform var(--t-med) var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .nav,.cta-row .pill,.cta-row .wsp{display:none}
+  .menu-btn{display:inline-flex;background:transparent;border:1px solid var(--line-inv);color:#fff;padding:10px 14px;border-radius:999px;font-size:13px}
+  .contact{grid-template-columns:1fr;gap:50px}
+  .side{position:static}
+  .foot__cols{grid-template-columns:1fr 1fr}
+  .mega{display:none}
+}
+@media (max-width:560px){
+  .foot__cols{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .contact-hero{padding-top:130px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="header__inner">
+    <a class="brand" href="index.html" aria-label="Woodex Interior home">Woodex</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="about.html">About</a>
+      <div class="has-mega">
+        <a href="index.html#services" aria-haspopup="true">Services</a>
+        <div class="mega" role="menu" aria-label="Services">
+          <div class="mega__intro">
+            <span class="sheet">What we draw &amp; build</span>
+            <p class="mega__lede">One studio, every layer of the interior — from the first 3D plan to the last join.</p>
+          </div>
+          <ul class="mega__list">
+            <li class="mega__row" role="menuitem"><span class="mega__n">01</span><span class="mega__t">Interior Design</span><span class="mega__d">Space planning, mood &amp; material direction for homes and workplaces.</span></li>
+            <li class="mega__row" role="menuitem"><span class="mega__n">02</span><span class="mega__t">Fit-Out</span><span class="mega__d">Commercial &amp; residential fit-outs delivered to the approved plan.</span></li>
+            <li class="mega__row" role="menuitem"><span class="mega__n">03</span><span class="mega__t">Hospitality</span><span class="mega__d">Restaurants, cafes &amp; guest spaces built for atmosphere.</span></li>
+            <li class="mega__row" role="menuitem"><span class="mega__n">04</span><span class="mega__t">Custom Furniture &amp; Joinery</span><span class="mega__d">In-house timber joinery, made to the millimetre.</span></li>
+            <li class="mega__row" role="menuitem"><span class="mega__n">05</span><span class="mega__t">3D Studio</span><span class="mega__d">Approved 3D plans before a single line is built.</span></li>
+          </ul>
+          <a class="mega__cta" href="index.html#contact">Start with your floor plan <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a href="index.html#work">Portfolio</a>
+      <a href="index.html#journal">Journal</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <div class="cta-row">
+      <a class="wsp" href="#whatsapp">Chat on WhatsApp</a>
+      <a class="pill" href="#whatsapp">Book a consultation <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="mobilenav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobilenav" aria-label="Mobile" hidden>
+  <button class="mn-close" aria-label="Close menu">Close</button>
+  <a href="about.html">About</a>
+  <a href="index.html#services">Services</a>
+  <a href="index.html#work">Portfolio</a>
+  <a href="index.html#journal">Journal</a>
+  <a href="contact.html">Contact</a>
+  <a class="mn-cta" href="#whatsapp">Book a consultation</a>
+</nav>
+
+<!-- ============ MAIN ============ -->
+<main>
+  <!-- CONTACT HERO -->
+  <section class="contact-hero">
+    <p class="eyebrow">Woodex Interior — Pakistan</p>
+    <h1><span class="ln">Start the space</span><span class="ln">before it exists.</span></h1>
+    <p>Send us your floor plan and the way you live or work. We return a budget range and a clear next step — usually within 48 hours.</p>
+  </section>
+
+  <!-- CONTACT BODY -->
+  <section class="section contact reveal" id="start">
+    <div class="shead"><span class="sheet">Sheet 01 / Start a project</span><span class="rule"></span></div>
+
+    <form class="cform" id="cform" novalidate>
+      <div class="row2">
+        <div class="field" id="f-name">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+          <span class="err">Please tell us your name.</span>
+        </div>
+        <div class="field" id="f-contact">
+          <label for="contact-way">WhatsApp or email</label>
+          <input id="contact-way" name="contact" type="text" autocomplete="email" inputmode="email" required />
+          <span class="err">Add a WhatsApp number or email so we can reply.</span>
+        </div>
+      </div>
+
+      <div class="field" id="f-type">
+        <label for="project-type">Project type</label>
+        <select id="project-type" name="type" required>
+          <option value="">Select one…</option>
+          <option>Residential interior</option>
+          <option>Commercial interior</option>
+          <option>Fit-out</option>
+          <option>Hospitality (restaurant / cafe)</option>
+          <option>Custom joinery &amp; furniture</option>
+          <option>Not sure yet</option>
+        </select>
+        <span class="err">Pick the option closest to your project.</span>
+      </div>
+
+      <div class="field" id="f-brief">
+        <label for="brief">What are you planning?</label>
+        <textarea id="brief" name="brief" placeholder="Rooms, scope, timeline, anything we should know." required></textarea>
+        <span class="err">A sentence or two helps us reply well.</span>
+      </div>
+
+      <div class="field" id="f-file">
+        <label>Floor plan <span style="text-transform:none;letter-spacing:0;color:var(--gray)">(optional)</span></label>
+        <div class="drop" id="drop">
+          <input id="plan" name="plan" type="file" accept="image/*,.pdf" />
+          <label for="plan">Choose a file</label>
+          <span class="fname" id="fname">No file selected</span>
+          <span class="hint">PDF, JPG or PNG. A sketch, photo of a plan, or measured drawing all work.</span>
+        </div>
+      </div>
+
+      <button class="submit" type="submit">Send project brief <span aria-hidden="true">→</span></button>
+      <p class="note">This form is a front-end demo: it validates and confirms locally but is not yet wired to a backend or email. We'll connect WhatsApp / email on launch.</p>
+
+      <div class="form-done" id="done" role="status" aria-live="polite">
+        <h3>Received — thank you.</h3>
+        <p>We'll review your brief and reply with a budget range and next step within 48 hours. For anything urgent, reach us on WhatsApp.</p>
+      </div>
+    </form>
+
+    <aside class="side" id="whatsapp">
+      <div class="side__block">
+        <h3>Fastest route</h3>
+        <div class="side__whats"><span class="dot" aria-hidden="true"></span><a class="wsp" href="#" style="font-size:18px;opacity:1">Chat on WhatsApp</a></div>
+        <p class="side__wa">Send your floor plan straight to the studio. We reply in hours, not days.</p>
+      </div>
+      <div class="side__block">
+        <h3>Studio</h3>
+        <ul class="side__list">
+          <li><b>Lahore</b>, Pakistan — nationwide</li>
+          <li>Mon–Sat · replies within 48h</li>
+        </ul>
+      </div>
+      <div class="side__block">
+        <h3>What happens next</h3>
+        <ol class="side__steps">
+          <li>You send a brief or floor plan.</li>
+          <li>We return a budget range.</li>
+          <li>You approve the 3D plan.</li>
+          <li>We build exactly that.</li>
+        </ol>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="foot__inner">
+    <h2 class="foot__cta">Thoughtful spaces. Lasting detail.</h2>
+    <p class="foot__sub">Share your floor plan and the way you live. We'll return a budget range and a clear next step — usually within 48 hours.</p>
+    <div class="foot__links">
+      <a class="pill" href="#start">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="pill pill--ghost" href="#whatsapp">Chat on WhatsApp</a>
+    </div>
+    <div class="foot__cols">
+      <div class="foot__brand">
+        <div class="brand" style="color:#fff">Woodex Interior</div>
+        <p>A design-build studio. We show you the finished space in 3D, you approve it, and we build exactly that.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="about.html">About</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#work">Portfolio</a></li><li><a href="index.html#process">Process</a></li><li><a href="index.html#journal">Journal</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="index.html#services">Interior Design</a></li><li><a href="index.html#services">Fit-Out</a></li><li><a href="index.html#services">Hospitality</a></li><li><a href="index.html#services">Joinery</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#whatsapp">WhatsApp</a></li><li><a href="contact.html">Email</a></li><li>Studio — Lahore</li><li>Mon–Sat</li></ul></div>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Woodex Interior. All rights reserved.</span>
+      <span><a href="index.html">Privacy</a> · <a href="index.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Header solid on scroll ---- */
+  var header = document.getElementById("header");
+  function onScroll(){ header.classList.toggle("is-solid", window.scrollY > 40); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* ---- Reveal on scroll ---- */
+  var reveals=Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if("IntersectionObserver" in window && !reduce){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }); },{threshold:0.12});
+    reveals.forEach(function(r){ io.observe(r); });
+  } else { reveals.forEach(function(r){ r.classList.add("in"); }); }
+
+  /* ---- Mobile menu ---- */
+  var mb=document.querySelector(".menu-btn"), mn=document.getElementById("mobilenav"), mnClose=mn&&mn.querySelector(".mn-close");
+  function setMenu(open){
+    if(!mb||!mn) return;
+    mn.hidden=!open; mn.classList.toggle("open",open);
+    mb.setAttribute("aria-expanded",open?"true":"false");
+    document.body.style.overflow=open?"hidden":"";
+    if(open) mnClose&&mnClose.focus(); else mb.focus();
+  }
+  if(mb){ mb.addEventListener("click",function(){ setMenu(mn.hidden); }); }
+  if(mnClose){ mnClose.addEventListener("click",function(){ setMenu(false); }); }
+  if(mn){ Array.prototype.slice.call(mn.querySelectorAll("a")).forEach(function(a){ a.addEventListener("click",function(){ setMenu(false); }); });
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&mn.classList.contains("open")) setMenu(false); }); }
+
+  /* ---- File drop ---- */
+  var drop=document.getElementById("drop"), file=document.getElementById("plan"), fname=document.getElementById("fname");
+  if(drop&&file){
+    ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("drag");}); });
+    ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove("drag");}); });
+    drop.addEventListener("drop",function(e){ if(e.dataTransfer&&e.dataTransfer.files[0]){ file.files=e.dataTransfer.files; setName(); } });
+    file.addEventListener("change",setName);
+  }
+  function setName(){ fname.textContent = file.files&&file.files[0] ? file.files[0].name : "No file selected"; }
+
+  /* ---- Form validation (front-end only) ---- */
+  var form=document.getElementById("cform"), done=document.getElementById("done");
+  var checks={ "f-name":"name", "f-contact":"contact", "f-type":"type", "f-brief":"brief" };
+  function bad(id){ var wrap=document.getElementById(id); if(wrap) wrap.classList.add("invalid"); }
+  function ok(id){ var wrap=document.getElementById(id); if(wrap) wrap.classList.remove("invalid"); }
+  if(form){
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var valid=true;
+      Object.keys(checks).forEach(function(id){
+        var el=document.getElementById(checks[id]); ok(id);
+        if(!el||!el.value.trim()){ bad(id); valid=false; }
+      });
+      if(!valid){ var firstBad=form.querySelector(".invalid input, .invalid select, .invalid textarea"); if(firstBad) firstBad.focus(); return; }
+      form.querySelectorAll(".field").forEach(function(f){ f.style.display="none"; });
+      form.querySelector(".submit").style.display="none";
+      form.querySelector(".note").style.display="none";
+      done.classList.add("show");
+      done.scrollIntoView({behavior: reduce?"auto":"smooth", block:"center"});
+    });
+    Object.keys(checks).forEach(function(id){ var el=document.getElementById(checks[id]); if(el) el.addEventListener("input",function(){ ok(id); }); });
+  }
+})();
+</script>
+</body>
+</html>

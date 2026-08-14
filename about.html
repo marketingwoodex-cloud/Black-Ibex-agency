@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Woodex Interior — About the studio</title>
+<meta name="description" content="Woodex Interior is a design-build studio in Pakistan. We show you the finished space in an approved 3D plan, you sign it off, then we build exactly that — one accountable team." />
+<link rel="preconnect" href="https://api.fontshare.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   WOODEX — point of view: "Drawn, then built."
+   About surface. Inherits the homepage design system:
+   4-color monochrome, Switzer + IBM Plex Mono, sheet labels.
+   ============================================================ */
+
+:root{
+  --black:#111111;
+  --white:#ffffff;
+  --gray:#888888;
+  --surface:#E6E6E6;
+  --line:rgba(17,17,17,.14);
+  --line-inv:rgba(255,255,255,.16);
+  --wash:rgba(17,17,17,.55);
+
+  --maxw:1320px;
+  --pad-x:clamp(20px,5vw,72px);
+  --sec-y:clamp(72px,11vh,150px);
+
+  --fs-eyebrow:12px;
+  --fs-body:18px;
+  --fs-h2:clamp(34px,5vw,60px);
+  --fs-hero:clamp(44px,8.2vw,112px);
+
+  --sans:"Switzer",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --t-fast:220ms;
+  --t-med:520ms;
+  --t-slow:820ms;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--white);
+  color:var(--black);
+  font-size:var(--fs-body);
+  line-height:1.6;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+/* mono utility — the "drawing sheet" voice */
+.sheet{
+  font-family:var(--mono);
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gray);font-weight:500;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:var(--fs-eyebrow);
+  letter-spacing:.16em;text-transform:uppercase;font-weight:500;
+  color:var(--gray);
+}
+.section{
+  padding:var(--sec-y) var(--pad-x);
+  max-width:var(--maxw);margin-inline:auto;position:relative;
+}
+.section--dark{background:var(--black);color:var(--white)}
+
+:focus-visible{outline:2px solid var(--black);outline-offset:3px}
+.section--dark :focus-visible{outline-color:var(--white)}
+
+::selection{background:var(--black);color:var(--white)}
+.section--dark ::selection{background:var(--white);color:var(--black)}
+html{scrollbar-color:var(--black) var(--surface);scrollbar-width:thin}
+h1,h2,h3{text-wrap:balance}
+.approach__head,.svc__head,.wipe__title,.proc__head,.jr__title,.foot__cta,.pf__title,.contact-hero h1,.about-hero h1{text-wrap:balance}
+a:not(.pill):not(.brand){text-underline-offset:3px}
+
+/* ============================================================
+   HEADER (identical chrome to homepage, .is-solid on scroll)
+   ============================================================ */
+.header{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:18px var(--pad-x);
+  transition:background var(--t-med) var(--ease),color var(--t-med) var(--ease),border-color var(--t-med) var(--ease);
+  border-bottom:1px solid transparent;color:var(--white);
+}
+.header.is-solid{background:var(--black);border-bottom-color:var(--line-inv)}
+.brand{font-weight:500;letter-spacing:.22em;font-size:15px;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{font-size:14px;letter-spacing:.02em;opacity:.85;transition:opacity var(--t-fast)}
+.nav a:hover{opacity:1}
+.nav .has-mega{position:relative}
+.mega{
+  position:absolute;top:calc(100% + 18px);left:50%;transform:translateX(-50%) translateY(8px);
+  background:var(--white);color:var(--black);width:min(720px,86vw);padding:26px;
+  border:1px solid var(--line);opacity:0;visibility:hidden;
+  transition:opacity var(--t-fast),transform var(--t-fast);
+  box-shadow:0 30px 60px -30px var(--shadow);
+}
+.has-mega:hover .mega,.has-mega:focus-within .mega{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.mega__intro{margin-bottom:18px}
+.mega__lede{margin-top:6px;font-size:14px;color:var(--gray);max-width:46ch;line-height:1.5}
+.mega__list{list-style:none}
+.mega__row{
+  display:grid;grid-template-columns:30px 1fr;gap:0 12px;align-items:baseline;
+  padding:11px 0;border-top:1px solid var(--line);
+  transition:transform var(--t-fast) var(--ease);
+}
+.mega__row:hover{transform:translateX(8px)}
+.mega__n{font-family:var(--mono);font-size:11px;color:var(--gray)}
+.mega__t{grid-column:2;font-size:16px;font-weight:400;letter-spacing:-.01em}
+.mega__d{grid-column:2;font-size:13px;color:var(--gray);line-height:1.5;max-width:52ch;opacity:0;transform:translateY(-4px);transition:opacity var(--t-med) var(--ease),transform var(--t-fast) var(--ease)}
+.mega__row:hover .mega__d{opacity:1;transform:none}
+.mega__cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;transition:gap var(--t-fast)}
+.mega__cta:hover{gap:14px}
+
+.cta-row{display:flex;align-items:center;gap:14px}
+.pill{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--white);color:var(--black);padding:12px 20px;border-radius:999px;
+  font-size:14px;font-weight:500;letter-spacing:.01em;
+  transition:transform var(--t-fast) var(--ease),background var(--t-fast);
+}
+.pill:hover{transform:translateY(-1px)}
+.pill .arrow{width:22px;height:22px;border-radius:50%;border:1px solid var(--black);display:grid;place-items:center;font-size:11px;transition:transform var(--t-fast) var(--ease)}
+.pill:hover .arrow{transform:translate(2px,-1px)}
+.pill--ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.wsp{font-size:13px;letter-spacing:.02em;opacity:.9;display:inline-flex;gap:7px;align-items:center}
+
+.menu-btn{display:none}
+.mobile-nav{position:fixed;inset:0;z-index:49;background:var(--black);color:var(--white);
+  display:flex;flex-direction:column;justify-content:center;gap:6px;padding:var(--pad-x);
+  transform:translateY(-100%);visibility:hidden;transition:transform var(--t-med) var(--ease),visibility var(--t-med)}
+.mobile-nav.open{transform:none;visibility:visible}
+.mobile-nav a{font-size:clamp(26px,7vw,40px);font-weight:300;letter-spacing:-.02em;padding:10px 0;border-bottom:1px solid var(--line-inv)}
+.mobile-nav a:last-child{border-bottom:0}
+.mobile-nav .mn-cta{margin-top:24px;display:inline-flex;align-self:flex-start;background:var(--white);color:var(--black);padding:14px 22px;border-radius:999px;font-size:15px;font-weight:500}
+.mobile-nav .mn-close{position:absolute;top:18px;right:var(--pad-x);font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+
+/* ============================================================
+   ABOUT HERO
+   ============================================================ */
+.about-hero{padding:160px var(--pad-x) 0;max-width:var(--maxw);margin-inline:auto}
+.about-hero .eyebrow{margin-bottom:22px}
+.about-hero h1{font-size:var(--fs-hero);font-weight:300;line-height:.98;letter-spacing:-.03em;max-width:14ch}
+.about-hero h1 .ln{display:block}
+.about-hero p{margin-top:30px;font-size:clamp(18px,2.4vw,24px);font-weight:300;max-width:46ch;color:#333}
+
+/* ============================================================
+   SECTION HEADERS — drawing-sheet labels (shared)
+   ============================================================ */
+.shead{display:flex;align-items:baseline;gap:18px;margin-bottom:30px}
+.shead .sheet{position:relative;top:-2px}
+.shead .rule{flex:1;height:1px;background:var(--line);align-self:center}
+.section--dark .shead .rule{background:var(--line-inv)}
+
+/* story + image split */
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);align-items:center}
+.about-split img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--surface)}
+.about-lead{font-size:clamp(19px,2.4vw,26px);font-weight:300;max-width:34ch;margin-bottom:24px;color:var(--black)}
+.about-body{font-size:16px;color:#444;line-height:1.6;max-width:48ch}
+.about-body p+p{margin-top:16px}
+
+/* principle band (dark) — drawn then built */
+.princ{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.princ__word{font-size:clamp(40px,9vw,128px);font-weight:300;letter-spacing:-.03em;line-height:.92}
+.princ__word em{font-style:normal;display:block;color:var(--gray);font-family:var(--mono);font-size:13px;letter-spacing:.12em;margin-top:18px}
+.princ__list{list-style:none;display:grid;gap:22px}
+.princ__list li{border-top:1px solid var(--line-inv);padding-top:16px}
+.princ__list b{font-weight:500;font-size:18px;display:block;margin-bottom:6px}
+.princ__list span{font-size:15px;color:rgba(255,255,255,.72)}
+
+/* the 3 attributes (shared proof grid) */
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8px}
+.proof__cell{background:var(--white);padding:36px 30px}
+.proof__num{font-family:var(--mono);font-size:12px;color:var(--gray);letter-spacing:.06em;margin-bottom:16px}
+.proof__title{font-size:23px;font-weight:400;letter-spacing:-.01em;margin-bottom:10px}
+.proof__txt{font-size:16px;color:#444;line-height:1.55}
+
+/* numbers */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--white);padding:34px 28px}
+.stat__n{font-size:clamp(34px,4vw,56px);font-weight:300;letter-spacing:-.02em;line-height:1}
+.stat__l{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray);margin-top:12px}
+
+/* ============================================================
+   FOOTER (identical chrome)
+   ============================================================ */
+.foot{background:var(--black);color:var(--white);padding:var(--sec-y) var(--pad-x) 36px}
+.foot__inner{max-width:var(--maxw);margin-inline:auto}
+.foot__cta{font-size:clamp(34px,6vw,76px);font-weight:300;letter-spacing:-.03em;line-height:1.0;max-width:16ch;margin-bottom:14px}
+.foot__sub{font-size:16px;color:rgba(255,255,255,.7);max-width:46ch;margin-bottom:30px}
+.foot__links{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:64px}
+.foot__cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;padding-top:40px;border-top:1px solid var(--line-inv)}
+.foot__cols h4{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:16px;font-weight:500}
+.foot__cols ul{list-style:none}
+.foot__cols li{padding:5px 0;font-size:14px;opacity:.85}
+.foot__cols a:hover{opacity:1;text-decoration:underline}
+.foot__brand p{font-size:14px;color:rgba(255,255,255,.7);max-width:34ch;margin-top:14px}
+.foot__legal{margin-top:48px;padding-top:22px;border-top:1px solid var(--line-inv);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--gray);font-family:var(--mono);letter-spacing:.02em}
+
+/* ============================================================
+   REVEAL + RESPONSIVE
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity var(--t-slow) var(--ease),transform var(--t-slow) var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .nav,.cta-row .pill,.cta-row .wsp{display:none}
+  .menu-btn{display:inline-flex;background:transparent;border:1px solid var(--line-inv);color:#fff;padding:10px 14px;border-radius:999px;font-size:13px}
+  .about-split,.princ{grid-template-columns:1fr;gap:36px}
+  .stats{grid-template-columns:1fr 1fr}
+  .proof{grid-template-columns:1fr}
+  .foot__cols{grid-template-columns:1fr 1fr}
+  .mega{display:none}
+  .about-hero{padding-top:130px}
+}
+@media (max-width:560px){
+  .foot__cols{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <a class="brand" href="index.html" aria-label="Woodex Interior home">Woodex</a>
+  <nav class="nav" aria-label="Primary">
+    <a href="about.html" aria-current="page">About</a>
+    <div class="has-mega">
+      <a href="index.html#services" aria-haspopup="true">Services</a>
+      <div class="mega" role="menu" aria-label="Services">
+        <div class="mega__intro">
+          <span class="sheet">What we draw &amp; build</span>
+          <p class="mega__lede">One studio, every layer of the interior — from the first 3D plan to the last join.</p>
+        </div>
+        <ul class="mega__list">
+          <li class="mega__row" role="menuitem"><span class="mega__n">01</span><span class="mega__t">Interior Design</span><span class="mega__d">Space planning, mood &amp; material direction for homes and workplaces.</span></li>
+          <li class="mega__row" role="menuitem"><span class="mega__n">02</span><span class="mega__t">Fit-Out</span><span class="mega__d">Commercial &amp; residential fit-outs delivered to the approved plan.</span></li>
+          <li class="mega__row" role="menuitem"><span class="mega__n">03</span><span class="mega__t">Hospitality</span><span class="mega__d">Restaurants, cafes &amp; guest spaces built for atmosphere.</span></li>
+          <li class="mega__row" role="menuitem"><span class="mega__n">04</span><span class="mega__t">Custom Furniture &amp; Joinery</span><span class="mega__d">In-house timber joinery, made to the millimetre.</span></li>
+          <li class="mega__row" role="menuitem"><span class="mega__n">05</span><span class="mega__t">3D Studio</span><span class="mega__d">Approved 3D plans before a single line is built.</span></li>
+        </ul>
+        <a class="mega__cta" href="contact.html">Start with your floor plan <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <a href="index.html#work">Portfolio</a>
+    <a href="index.html#journal">Journal</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="cta-row">
+    <a class="wsp" href="contact.html#whatsapp">Chat on WhatsApp</a>
+    <a class="pill" href="contact.html">Book a consultation <span class="arrow" aria-hidden="true">→</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="mobilenav">Menu</button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobilenav" aria-label="Mobile" hidden>
+  <button class="mn-close" aria-label="Close menu">Close</button>
+  <a href="about.html">About</a>
+  <a href="index.html#services">Services</a>
+  <a href="index.html#work">Portfolio</a>
+  <a href="index.html#journal">Journal</a>
+  <a href="contact.html">Contact</a>
+  <a class="mn-cta" href="contact.html">Book a consultation</a>
+</nav>
+
+<!-- ============ MAIN ============ -->
+<main>
+  <!-- ABOUT HERO -->
+  <section class="about-hero">
+    <p class="eyebrow">Woodex Interior — Pakistan</p>
+    <h1><span class="ln">A studio that</span><span class="ln">draws, then builds.</span></h1>
+    <p>Woodex is a design-build interior studio. We show you the finished space as an approved 3D plan, you sign it off, then we build exactly that with one accountable team.</p>
+  </section>
+
+  <!-- STORY -->
+  <section class="section reveal">
+    <div class="shead"><span class="sheet">Sheet 01 / The studio</span><span class="rule"></span></div>
+    <div class="about-split">
+      <img src="images/bcf9127d-df8d-4cfc-9731-611e3e449f63.jpg" alt="Residential interior with timber joinery and calm daylight" loading="lazy" />
+      <div>
+        <p class="about-lead">Most interiors go wrong between the drawing and the build. We removed that gap.</p>
+        <div class="about-body">
+          <p>Woodex exists because the usual split — a designer who draws, then a contractor who builds — is where budgets slip, details get lost, and handover day disappoints. We keep design and build under one roof, so the plan you approve is the room you get.</p>
+          <p>We work across homes and commercial spaces throughout Pakistan: residences, offices, retail, hospitality, and full fit-outs. What they share is our method — see it first, agree it, then build it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLE: DRAWN THEN BUILT (dark band) -->
+  <section class="section--dark section reveal" style="padding-block:var(--sec-y)">
+    <div class="section" style="padding-inline:0">
+      <div class="shead"><span class="sheet">Sheet 02 / How we work</span><span class="rule"></span></div>
+      <div class="princ">
+        <div class="princ__word">Drawn,<br>then built.<em>our one rule</em></div>
+        <ul class="princ__list">
+          <li><b>We draw it first</b><span>A full 3D view of your space, not a moodboard and a hope.</span></li>
+          <li><b>You approve the plan</b><span>Layout, materials, and cost agreed before a single line is built.</span></li>
+          <li><b>One team builds it</b><span>Design, joinery, and site handled by the people who drew it.</span></li>
+          <li><b>You get exactly that</b><span>Documented handover, to the approved standard. No surprises.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT MAKES US DIFFERENT (shared 3 attributes) -->
+  <section class="section reveal">
+    <div class="shead"><span class="sheet">Sheet 03 / Why Woodex</span><span class="rule"></span></div>
+    <div class="proof">
+      <div class="proof__cell">
+        <div class="proof__num">CLARITY</div>
+        <div class="proof__title">You see it before we build</div>
+        <p class="proof__txt">A fully rendered view of your space, approved by you, before any work begins.</p>
+      </div>
+      <div class="proof__cell">
+        <div class="proof__num">CONTROL</div>
+        <div class="proof__title">Fixed, itemized scope</div>
+        <p class="proof__txt">Material, joinery, and cost are agreed up front. Changes are priced, never assumed.</p>
+      </div>
+      <div class="proof__cell">
+        <div class="proof__num">CRAFT</div>
+        <div class="proof__title">Built by one team</div>
+        <p class="proof__txt">In-house design, joinery, and site execution, accountable from sketch to handover.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS (placeholders; swap for verified figures) -->
+  <section class="section reveal">
+    <div class="shead"><span class="sheet">Sheet 04 / By the numbers</span><span class="rule"></span></div>
+    <div class="stats">
+      <div class="stat"><div class="stat__n">1</div><div class="stat__l">Team, design to build</div></div>
+      <div class="stat"><div class="stat__n">48h</div><div class="stat__l">Typical first reply</div></div>
+      <div class="stat"><div class="stat__n">100%</div><div class="stat__l">Plans approved first</div></div>
+      <div class="stat"><div class="stat__n">PK</div><div class="stat__l">Nationwide studios</div></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot" id="contact">
+  <div class="foot__inner">
+    <h2 class="foot__cta">Thoughtful spaces. Lasting detail.</h2>
+    <p class="foot__sub">Share your floor plan and the way you live. We'll return a budget range and a clear next step — usually within 48 hours.</p>
+    <div class="foot__links">
+      <a class="pill" href="contact.html">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="pill pill--ghost" href="contact.html#whatsapp">Chat on WhatsApp</a>
+    </div>
+    <div class="foot__cols">
+      <div class="foot__brand">
+        <div class="brand" style="color:#fff">Woodex Interior</div>
+        <p>A design-build studio. We show you the finished space in 3D, you approve it, and we build exactly that.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="about.html">About</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#work">Portfolio</a></li><li><a href="index.html#process">Process</a></li><li><a href="index.html#journal">Journal</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="index.html#services">Interior Design</a></li><li><a href="index.html#services">Fit-Out</a></li><li><a href="index.html#services">Hospitality</a></li><li><a href="index.html#services">Joinery</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="contact.html#whatsapp">WhatsApp</a></li><li><a href="contact.html">Email</a></li><li>Studio — Lahore</li><li>Mon–Sat</li></ul></div>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Woodex Interior. All rights reserved.</span>
+      <span><a href="index.html">Privacy</a> · <a href="index.html">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var header = document.getElementById("header");
+  function onScroll(){ header.classList.toggle("is-solid", window.scrollY > 40); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  var reveals=Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if("IntersectionObserver" in window && !reduce){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }); },{threshold:0.12});
+    reveals.forEach(function(r){ io.observe(r); });
+  } else { reveals.forEach(function(r){ r.classList.add("in"); }); }
+
+  var mb=document.querySelector(".menu-btn"), mn=document.getElementById("mobilenav"), mnClose=mn&&mn.querySelector(".mn-close");
+  function setMenu(open){
+    if(!mb||!mn) return;
+    mn.hidden=!open; mn.classList.toggle("open",open);
+    mb.setAttribute("aria-expanded",open?"true":"false");
+    document.body.style.overflow=open?"hidden":"";
+    if(open) mnClose&&mnClose.focus(); else mb.focus();
+  }
+  if(mb){ mb.addEventListener("click",function(){ setMenu(mn.hidden); }); }
+  if(mnClose){ mnClose.addEventListener("click",function(){ setMenu(false); }); }
+  if(mn){ Array.prototype.slice.call(mn.querySelectorAll("a")).forEach(function(a){ a.addEventListener("click",function(){ setMenu(false); }); });
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&mn.classList.contains("open")) setMenu(false); }); }
+})();
+</script>
+</body>
+</html>
